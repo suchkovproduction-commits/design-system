@@ -1,0 +1,955 @@
+<meta name="robots" content="noindex, nofollow"><title>Витрина PERASPERADASTRA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Тёмная «бортовая» витрина: сетка образцов, у каждого номер для выбора. Один тёмный вид, без светлой темы. */
+:root{
+  --bg:#07090A; --p1:#1D2328; --p2:#283037; --line:rgba(205,220,230,.16);
+  --tx:#E6EAEC; --tx2:#97A1A8; --or:#FF6A1A; --or2:#C4500F;
+  --paper:#F2F1EE; --ink:#111110; --stock:#CBC9C3;
+  --f:"Inter Tight",system-ui,sans-serif; --m:"Geist Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 var(--f);letter-spacing:.02em}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:56px 140px}
+.mono{font:500 12px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase}
+h1{font:600 clamp(44px,8vw,112px)/.86 var(--f);letter-spacing:-.04em;margin:18px 0 20px;text-wrap:balance}
+h2{font:600 clamp(30px,4vw,52px)/.95 var(--f);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{color:var(--tx2);max-width:64ch;margin:0}
+.sec{margin-top:96px;display:grid;gap:28px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr))}
+.item{position:relative;background:#0E1214;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.item .stage{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;min-height:150px}
+.item .cap{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item .cap b{font:500 12px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.item .cap p{margin:4px 0 0;font-size:14px;color:var(--tx2);line-height:1.35}
+.pick{flex:none;font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);background:transparent;border:1px solid var(--line);padding:9px 10px;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.pick:hover{color:var(--tx)}
+.item.on{border-color:var(--or)}
+.item.on .pick{background:var(--or);color:var(--ink);border-color:var(--or)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ─── общие формы ─── */
+.cut{--c:10px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.hatch{background:repeating-linear-gradient(-45deg,var(--or) 0 4px,transparent 4px 9px)}
+.hatch-k{background:repeating-linear-gradient(-45deg,var(--ink) 0 4px,transparent 4px 9px)}
+.noise{position:relative}
+.noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hole{border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 5px #000,0 0 0 1px var(--line)}
+
+/* ─── КНОПКИ ─── */
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 15px/1 var(--f);letter-spacing:.01em;padding:16px 22px;border:0;cursor:pointer;background:var(--or);color:var(--ink);transition:transform .15s,background .2s}
+.btn:active{transform:translateY(1px)}
+.arr{font-family:var(--m);font-weight:400}
+/* K1 срез */
+.k1{--c:10px}
+.k1:hover{background:#FF7F3A}
+.k1.ghost{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx2)}
+/* K2 сцепка: подпись + ячейка стрелки со швом 45° */
+.k2{display:inline-flex;align-items:stretch;gap:0;cursor:pointer;border:0;background:none;padding:0}
+.k2 .l{background:var(--or);color:var(--ink);font:500 15px/1 var(--f);height:48px;white-space:nowrap;display:flex;align-items:center;padding:0 60px 0 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 48px) 100%,0 100%,0 10px)}
+.k2 .r{background:var(--tx);color:var(--ink);width:88px;height:48px;margin-left:-42px;display:grid;place-items:center;padding-left:34px;font:400 16px/1 var(--m);clip-path:polygon(48px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:width .25s}
+.k2:hover .r{width:76px}
+/* K3 билет: перфорация и отрывной корешок */
+.k3{display:inline-flex;align-items:stretch;border:0;cursor:pointer;padding:0;background:var(--paper);color:var(--ink);
+  -webkit-mask:radial-gradient(circle 6px at calc(100% - 64px) 0,#0000 97%,#000) ,radial-gradient(circle 6px at calc(100% - 64px) 100%,#0000 97%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 6px at calc(100% - 64px) 0,#0000 97%,#000),radial-gradient(circle 6px at calc(100% - 64px) 100%,#0000 97%,#000);mask-composite:intersect}
+.k3 .l{padding:16px 20px;font:500 15px/1 var(--f)}
+.k3 .r{width:64px;display:grid;place-items:center;border-left:2px dotted rgba(17,17,16,.45);font:500 12px/1 var(--m)}
+.k3:hover{background:var(--or)}
+/* K4 створка: шов 45° уезжает на наведении */
+.k4{position:relative;overflow:hidden;background:var(--p2);color:var(--tx);--c:10px;isolation:isolate}
+.k4::before{content:"";position:absolute;inset:0;background:var(--or);z-index:-1;clip-path:polygon(0 0,calc(42% + var(--h,48px)/2) 0,calc(42% - var(--h,48px)/2) 100%,0 100%);transition:clip-path .45s cubic-bezier(.53,0,0,1)}
+.k4:hover::before{clip-path:polygon(0 0,calc(100% + 8px + var(--h,48px)) 0,calc(100% + 8px) 100%,0 100%)}
+.k4 span:first-child{color:var(--ink)}
+/* K5 капсула со штриховкой */
+.k5{border-radius:999px;background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx2);padding:8px 8px 8px 24px}
+.k5 i{width:44px;height:36px;border-radius:999px;display:block;background:repeating-linear-gradient(-45deg,var(--or) 0 4px,transparent 4px 8px);transition:width .25s}
+.k5:hover i{width:64px}
+/* K6 HUD-скобы */
+.k6{background:transparent;color:var(--tx);font:500 13px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;position:relative;padding:17px 26px;
+  background:linear-gradient(var(--or),var(--or)) 0 0/12px 2px no-repeat,linear-gradient(var(--or),var(--or)) 0 0/2px 12px no-repeat,linear-gradient(var(--or),var(--or)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--or),var(--or)) 100% 100%/2px 12px no-repeat,linear-gradient(var(--tx2),var(--tx2)) 100% 0/8px 1px no-repeat,linear-gradient(var(--tx2),var(--tx2)) 0 100%/8px 1px no-repeat;transition:background-size .2s}
+.k6:hover{background-size:100% 2px,2px 12px,100% 2px,2px 12px,8px 1px,8px 1px}
+/* K7 ступенька с иконкой в выемке */
+.k7{position:relative;padding:18px 70px 18px 22px;background:var(--tx);color:var(--ink);clip-path:polygon(0 0,100% 0,100% 50%,calc(100% - 48px) 50%,calc(100% - 48px - var(--h,48px)/2) 100%,0 100%)}
+.k7 i{position:absolute;right:0;bottom:0;width:44px;height:calc(50% - 4px);background:var(--or);font:400 14px/1 var(--m);display:grid;place-items:center;font-style:normal}
+.k7wrap{position:relative;display:inline-block}
+.k7wrap .ic{position:absolute;right:0;bottom:0;width:52px;height:22px;padding-left:12px;background:var(--or);color:var(--ink);font:400 14px/22px var(--m);text-align:center;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+/* K8 язычок-«шлюз» */
+.k8{position:relative;padding:22px 28px 16px;background:var(--p2);color:var(--tx);clip-path:polygon(0 100%,0 10px,10px 0,30% 0,calc(30% + 6px) 6px,calc(70% - 6px) 6px,70% 0,calc(100% - 10px) 0,100% 10px,100% 100%)}
+.k8 .rv{position:absolute;top:12px;width:6px;height:6px;border-radius:50%;background:var(--bg)}
+/* K9 мега-кнопка на всю ширину */
+.k9{width:100%;justify-content:space-between;padding:22px 24px;font:600 clamp(24px,3vw,34px)/1 var(--f);letter-spacing:-.01em;--c:14px;position:relative;overflow:hidden;isolation:isolate}
+.k9::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(-45deg,rgba(17,17,16,.18) 0 6px,transparent 6px 14px);transform:translateX(-100%);transition:transform .5s cubic-bezier(.53,0,0,1)}
+.k9:hover::after{transform:none}
+/* K10 кнопка-отверстие (видео) */
+.k10{display:inline-flex;align-items:center;gap:14px;border:0;background:none;cursor:pointer;color:var(--tx);font:500 13px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:0}
+.k10 .o{width:72px;height:72px;border-radius:50%;background:var(--or);display:grid;place-items:center;position:relative;transition:transform .3s}
+.k10 .o::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 6px #000}
+.k10 .o::after{content:"";position:absolute;border-left:11px solid var(--or);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:4px}
+.k10:hover .o{transform:rotate(90deg)}
+/* состояния */
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%}
+.states>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.st-hover{background:#FF7F3A}
+.st-press{background:var(--or2)}
+.st-dis{background:var(--p2);color:#5E676D;cursor:not-allowed}
+.st-load{background:repeating-linear-gradient(-45deg,var(--or) 0 8px,#FF8A4A 8px 16px);background-size:22.6px 22.6px;animation:mv .6s linear infinite}
+@keyframes mv{to{background-position:22.6px 0}}
+
+/* ─── элементы кнопок ─── */
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;background:var(--or);color:var(--ink);--c:6px}
+.tag.o{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.p{background:var(--paper)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.cnt{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;background:var(--ink);color:var(--or);font:500 12px/1 var(--m);clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.cells{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cell{width:46px;height:46px;display:grid;place-items:center;font:400 16px/1 var(--m);background:var(--p2);color:var(--tx)}
+.cell.c1{clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.cell.c2{clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));background:var(--or);color:var(--ink)}
+.cell.c3{border-radius:50%;background:var(--tx);color:var(--ink)}
+.cell.c4{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--or);color:var(--ink)}
+.cell.c5{background:transparent;box-shadow:inset 0 0 0 1px var(--tx2)}
+.key{font:500 12px/1 var(--m);padding:7px 9px 9px;background:var(--p2);color:var(--tx);box-shadow:inset 0 -3px 0 #12171A;letter-spacing:.06em}
+.loader{width:160px;height:10px;background:var(--p2);position:relative;overflow:hidden;clip-path:polygon(5px 0,100% 0,100% 100%,0 100%,0 5px)}
+.loader i{position:absolute;inset:0;width:62%;background:repeating-linear-gradient(-45deg,var(--or) 0 4px,transparent 4px 8px);box-shadow:0 0 10px rgba(255,106,26,.6)}
+
+/* ─── КАРТОЧКИ ─── */
+.c-v{width:100%;max-width:300px;aspect-ratio:3/4.2}
+.c-h{width:100%;aspect-ratio:2.2/1;max-height:260px}
+.c-sq{width:100%;max-width:280px;aspect-ratio:1}
+.lab{font:500 12px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase}
+.ttl{font:600 26px/1.02 var(--f);letter-spacing:-.01em;margin:0}
+.big{font:600 64px/.85 var(--f);letter-spacing:-.04em}
+.photo{background:radial-gradient(circle at 30% 30%,#56626b,#232a30 70%);position:relative;overflow:hidden}
+.photo::before{content:"";position:absolute;left:28%;top:22%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9aa4aa,#3b4449 70%)}
+.photo::after{content:"";position:absolute;left:14%;right:14%;bottom:-20%;height:46%;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 20%,#7f8a90,#2d353a 70%)}
+/* Р1 курс-вертикаль с отрывным низом */
+.r1{display:flex;flex-direction:column;background:var(--p1);--c:16px;
+  -webkit-mask:radial-gradient(circle 10px at 0 76%,#0000 97%,#000),radial-gradient(circle 10px at 100% 76%,#0000 97%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 10px at 0 76%,#0000 97%,#000),radial-gradient(circle 10px at 100% 76%,#0000 97%,#000);mask-composite:intersect}
+.r1 .top{flex:0 0 76%;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.r1 .vis{flex:1;background:linear-gradient(160deg,#FF7A2A,#E0560C);position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.r1 .vis .hole{position:absolute;right:16px;top:16px;width:58px;height:58px}
+.r1 .vis .vn{position:absolute;left:12px;bottom:6px;font:300 64px/.8 var(--m);color:rgba(17,17,16,.85)}
+.r1 .bot{flex:1;border-top:2px dashed rgba(205,220,230,.3);display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.r1 .bot b{font:600 22px/1 var(--f)}
+/* Р2 билет вертикальный на картоне */
+.r2{background:var(--stock);color:var(--ink);display:flex;flex-direction:column;padding:20px;gap:12px;
+  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 97%,#000) 0 50%/100% 22px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 97%,#000) 0 50%/100% 22px repeat-y,radial-gradient(circle 12px at calc(100% - 34px) 82px,#0000 97%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 5px at 0 50%,#0000 97%,#000) 0 50%/100% 22px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 97%,#000) 0 50%/100% 22px repeat-y,radial-gradient(circle 12px at calc(100% - 34px) 82px,#0000 97%,#000);mask-composite:intersect}
+
+.r2 .big{font:400 88px/.9 'K W3',var(--f);margin:auto 0 0;letter-spacing:-.06em;white-space:nowrap}
+.r2 .row{display:flex;justify-content:space-between;gap:10px}
+/* Р3 ментор: фото в ступенчатой рамке + оранжевая вертикальная планка */
+.r3{display:grid;grid-template-columns:44px 1fr;gap:6px}
+.r3 .side{background:var(--or);color:var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;padding:14px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.r3 .main{display:flex;flex-direction:column;background:var(--p1);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 62%,calc(100% - 14px) calc(62% + 14px),calc(100% - 14px) 100%,0 100%)}
+.r3 .photo{flex:1}
+.r3 .info{padding:14px 16px}
+/* Р4 горизонтальный билет */
+.r4{display:grid;grid-template-columns:1fr 30%;background:var(--paper);color:var(--ink);
+  -webkit-mask:radial-gradient(circle 12px at 70% 0,#0000 97%,#000),radial-gradient(circle 12px at 70% 100%,#0000 97%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 12px at 70% 0,#0000 97%,#000),radial-gradient(circle 12px at 70% 100%,#0000 97%,#000);mask-composite:intersect}
+.r4 .a{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.r4 .b{border-left:2px dashed rgba(17,17,16,.35);padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.bars{height:34px;width:100%;max-width:110px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+/* Р5 отзыв со ступенькой под аватар */
+.r5{position:relative;background:var(--p1);padding:22px 22px 22px 96px;min-height:200px;clip-path:polygon(0 70px,70px 70px,70px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.r5 .av{position:absolute;left:0;top:0;width:62px;height:62px;border-radius:50%}
+.r5wrap{position:relative;width:100%}
+.r5wrap .av{position:absolute;left:0;top:0;width:62px;height:62px;border-radius:50%;overflow:hidden}
+.r5 q{font:500 20px/1.25 var(--f);quotes:"«" "»"}
+/* Р6 сцепленные плашки */
+.r6{display:flex;width:100%;gap:0}
+.r6>div{flex:1;min-width:0;padding:20px 30px 20px 30px;margin-left:-18px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-height:150px;transition:flex .35s;clip-path:polygon(24px 0,100% 0,100% calc(50% - 12px),calc(100% - 24px) calc(50% + 12px),calc(100% - 24px) 100%,0 100%,0 calc(50% + 12px),24px calc(50% - 12px))}
+.r6>div:first-child{margin-left:0;clip-path:polygon(12px 0,100% 0,100% calc(50% - 12px),calc(100% - 24px) calc(50% + 12px),calc(100% - 24px) 100%,0 100%,0 12px)}
+.r6>div:last-child{clip-path:polygon(24px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 calc(50% + 12px),24px calc(50% - 12px))}
+.r6>div:hover{flex:1.6}
+.r6 .x1{background:var(--or);color:var(--ink)}.r6 .x2{background:var(--p2)}.r6 .x3{background:var(--paper);color:var(--ink)}
+/* Р7 цифра-квадрат */
+.r7{background:var(--p1);padding:20px;display:flex;flex-direction:column;justify-content:space-between;--c:16px;position:relative;overflow:hidden}
+.r7 .hc{position:absolute;right:0;top:0;width:90px;height:90px;clip-path:polygon(30% 0,100% 0,100% 70%);}
+.r7 .big{font-size:clamp(56px,6.2vw,80px);white-space:nowrap}
+/* Р8 перфокарта */
+.r8{background:var(--stock);color:var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.r8 .pc{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;flex:1;align-content:center}
+.r8 .pc i{aspect-ratio:1/1.5;border-radius:2px;background:rgba(17,17,16,.12)}
+.r8 .pc i.on{background:var(--bg);box-shadow:inset 0 2px 3px #000}
+/* Р9 баннер-створка */
+.r9{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--p2);min-height:200px;overflow:hidden;isolation:isolate;--c:16px}
+.r9::before{content:"";position:absolute;inset:0;background:var(--or);z-index:-1;clip-path:polygon(0 0,62% 0,62% calc(50% - 24px),calc(62% - 48px) calc(50% + 24px),calc(62% - 48px) 100%,0 100%);transition:clip-path .6s cubic-bezier(.53,0,0,1)}
+.r9:hover::before{clip-path:polygon(0 0,72% 0,72% calc(50% - 24px),calc(72% - 48px) calc(50% + 24px),calc(72% - 48px) 100%,0 100%)}
+.r9 .a{padding:22px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.r9 .b{padding:22px 22px 22px 80px;display:flex;flex-direction:column;justify-content:space-between}
+/* Р10 шлюз-карточка */
+.r10{position:relative;background:var(--p2);padding:42px 22px 22px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 100%,0 26px,26px 0,calc(25% - 14px) 0,25% 14px,75% 14px,calc(75% + 14px) 0,calc(100% - 26px) 0,100% 26px,100% 100%)}
+.r10 .rv{position:absolute;top:22px;width:12px;height:12px}
+/* Р11 модуль с ярлыком */
+.r11{display:flex;flex-direction:column;width:100%;max-width:300px}
+.r11 .ear{align-self:flex-start;background:var(--or);color:var(--ink);font:500 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;height:28px;display:inline-flex;align-items:center;padding:0 34px 0 12px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,0 100%)}
+.r11 .body{background:var(--p1);padding:18px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);border-top:2px solid var(--or)}
+/* Р12 карточка с выноской */
+.r12{position:relative;width:100%;padding:40px 0 0 0}
+.r12 .cb{background:var(--p1);padding:22px;--c:14px;display:flex;flex-direction:column;gap:12px;min-height:170px}
+.r12 .call{position:absolute;right:20px;top:0;display:flex;align-items:flex-start;gap:8px;font:500 12px/1.3 var(--m);letter-spacing:.06em;color:var(--tx2);text-transform:uppercase}
+.r12 .call::before{content:"";width:1px;height:46px;background:var(--tx2);order:2;margin-top:2px}
+.r12 .call::after{content:"";position:absolute;right:-4px;top:44px;width:9px;height:9px;border-radius:50%;border:1px solid var(--tx);background:var(--bg)}
+
+/* нижняя панель выбора */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(7,9,10,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.tray .in{max-width:1280px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tray .ids{font:500 13px/1.4 var(--m);letter-spacing:.06em;color:var(--tx);min-width:0;overflow-wrap:anywhere}
+.tray .ids em{font-style:normal;color:var(--tx2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:560px){.r6{flex-direction:column}.r6>div{margin-left:0!important;clip-path:none!important;min-height:110px}.r9{grid-template-columns:1fr}.r9::before{clip-path:polygon(0 0,100% 0,100% calc(50% - 30px),calc(100% - 60px) calc(50% + 30px),0 calc(50% + 30px))!important}.r9 .b{padding-left:22px}.r4{grid-template-columns:1fr 34%}}
+/* ===== Новые варианты (все срезы строго 45°: сдвиг по X = сдвигу по Y) ===== */
+/* К11 шеврон: нос и хвост 24/24 при высоте 48 */
+.k11{height:48px;padding:0 44px 0 40px;display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--f);background:var(--or);color:var(--ink);border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,24px 50%);transition:padding .25s}
+.k11:hover{padding-left:48px;padding-right:36px}
+.k11b{background:var(--p2);color:var(--tx);margin-left:-16px}
+/* К12 корешок с перфорацией */
+.k12{display:inline-flex;align-items:stretch;border:0;padding:0;background:none;cursor:pointer;height:50px}
+.k12 .s{width:62px;background:var(--or);color:var(--ink);font:500 11px/1.1 var(--m);letter-spacing:.06em;display:grid;place-items:center;text-align:center;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.k12 .m{padding:0 22px;display:flex;align-items:center;background:var(--paper);color:var(--ink);font:500 15px/1 var(--f);
+ -webkit-mask:radial-gradient(circle 3px at 0 50%,#0000 96%,#000) 0 0/100% 10px repeat-y;mask:radial-gradient(circle 3px at 0 50%,#0000 96%,#000) 0 0/100% 10px repeat-y;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .2s}
+.k12:hover .m{background:#fff}
+/* К13 контур со срезом */
+.k13{position:relative;--c:12px;background:var(--or);color:var(--tx);isolation:isolate}
+.k13::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:#0E1214;--c:11.4px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:opacity .2s}
+.k13:hover{color:var(--ink)}.k13:hover::before{opacity:0}
+/* К14 лампа */
+.k14{background:var(--p2);color:var(--tx);gap:14px}
+.k14 .led{width:10px;height:10px;background:#3BE37A;box-shadow:0 0 10px #3BE37A;animation:pulse 1.6s infinite}
+.k14 .mono2{font:500 11px/1 var(--m);letter-spacing:.08em;color:var(--tx2);border-left:1px solid var(--line);padding-left:12px}
+@keyframes pulse{50%{opacity:.35}}
+/* К15 сегменты: шов 45° (высота 44 → сдвиг 44) */
+.k15{display:inline-flex;height:44px;background:var(--p1);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.k15 button{border:0;background:none;color:var(--tx2);font:500 14px/1 var(--f);padding:0 30px 0 22px;cursor:pointer}
+.k15 button.on{background:var(--or);color:var(--ink);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);padding-right:40px}
+.k15 button+button.on{clip-path:polygon(22px 0,100% 0,100% 100%,0 100%);padding-left:40px;margin-left:-22px}
+/* К16 тумблер */
+.k16{display:inline-flex;align-items:center;gap:14px;font:500 15px/1 var(--f);color:var(--tx);background:none;border:0;cursor:pointer}
+.k16 .tr{width:64px;height:30px;background:var(--p2);position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .25s}
+.k16 .tr::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;background:var(--tx);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);transition:left .25s}
+.k16[aria-pressed=true] .tr{background:var(--or)}.k16[aria-pressed=true] .tr::after{left:38px;background:var(--ink)}
+/* К17 орбита */
+.k17{width:118px;height:118px;border-radius:50%;border:0;background:none;position:relative;cursor:pointer;padding:0}
+.k17 svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.k17:hover svg{animation-duration:4s}
+.k17 .c{position:absolute;inset:26px;border-radius:50%;background:var(--or);color:var(--ink);display:grid;place-items:center;font:600 24px/1 var(--f)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* К18 штрихкод */
+.k18{background:var(--paper);color:var(--ink);gap:16px;padding-right:16px}
+.k18 .bc{width:58px;height:24px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 10px,transparent 10px 12px)}
+.k18:hover .bc{background-color:var(--or)}
+/* К19 сдвиг-слой */
+.k19{position:relative;background:var(--tx);color:var(--ink);--c:10px}
+.k19 b{font-weight:500;position:relative}
+.k19 b::before{content:attr(data-t);position:absolute;inset:0;color:var(--or);transform:translate(0,0);mix-blend-mode:multiply;transition:transform .2s}
+.k19:hover b::before{transform:translate(3px,-3px)}
+/* К20 подложка: плита сдвинута на 6/6, при нажатии уходит в неё */
+.k20w{position:relative;display:inline-block}
+.k20w::before{content:"";position:absolute;inset:0;transform:translate(6px,6px);--c:10px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:repeating-linear-gradient(-45deg,var(--or) 0 3px,transparent 3px 7px)}
+.k20{position:relative;transition:transform .12s}
+.k20w:hover .k20{transform:translate(-2px,-2px)}.k20:active{transform:translate(6px,6px)!important}
+
+/* Э6 шаги-шевроны */
+.steps{display:flex}
+.steps span{height:40px;display:flex;align-items:center;padding:0 22px 0 30px;margin-left:-14px;font:500 12px/1 var(--m);letter-spacing:.06em;background:var(--p2);color:var(--tx2);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%)}
+.steps span:first-child{margin-left:0;padding-left:16px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.steps span.d{background:var(--tx);color:var(--ink)}.steps span.a{background:var(--or);color:var(--ink)}
+/* Э7 печать */
+.stamp{width:112px;height:112px;position:relative;color:var(--or)}
+.stamp svg{width:100%;height:100%}
+.stamp b{position:absolute;inset:0;display:grid;place-items:center;font:600 30px/1 var(--f);color:var(--or)}
+/* Э8 поле со встроенной кнопкой */
+.fld{width:100%;max-width:300px;min-width:0;flex:1 1 0;display:grid;gap:8px}
+.fld .row2{display:flex;background:var(--p1);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.fld input{flex:1;min-width:0;width:0;background:none;border:0;color:var(--tx);font:15px var(--f);padding:14px 14px;outline:none}
+.fld input::placeholder{color:#6B757C}
+.fld .go{border:0;background:var(--or);color:var(--ink);width:50px;font:16px var(--m);cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.fld .row2:focus-within{box-shadow:inset 0 0 0 1px var(--or)}
+/* Э9 флажки */
+.chk{display:grid;gap:10px}
+.chk label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.chk i{width:20px;height:20px;background:var(--p2);display:grid;place-items:center;font:600 13px/1 var(--m);font-style:normal;color:var(--ink);clip-path:polygon(5px 0,100% 0,100% 100%,0 100%,0 5px)}
+.chk label.on i{background:var(--or)}
+.chk label.dia i{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+/* Э10 ценник */
+.ptag{position:relative;background:var(--paper);color:var(--ink);padding:14px 18px 14px 40px;--c:16px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);
+ -webkit-mask:radial-gradient(circle 5px at 20px 50%,#0000 95%,#000);mask:radial-gradient(circle 5px at 20px 50%,#0000 95%,#000)}
+.ptag b{display:block;font:600 26px/1 var(--f);letter-spacing:-.01em}
+.ptag s{font:12px var(--m);color:#77746E}
+
+/* Р13 пропуск */
+.r13{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;padding:18px;gap:12px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.r13 .slot{align-self:center;width:54px;height:10px;border-radius:6px;background:#0E1214}
+.r13 .ph{flex:1;background:linear-gradient(180deg,#B9B7B1,#8E8C86);position:relative;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.r13 .ph::after{content:"";position:absolute;left:50%;top:22%;width:44%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:#77756F;box-shadow:0 90px 0 30px #77756F}
+.r13 .ph{overflow:hidden}
+.r13 .foot{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.r13 .bars{width:84px;height:28px}
+/* Р14 плёнка */
+.r14{background:#0B0D0E;display:flex;flex-direction:column;gap:8px;padding:0 22px;position:relative;
+ background-image:repeating-linear-gradient(#0000 0 6px,var(--tx2) 6px 14px,#0000 14px 22px),repeating-linear-gradient(#0000 0 6px,var(--tx2) 6px 14px,#0000 14px 22px);
+ background-size:8px 100%,8px 100%;background-position:6px 0,calc(100% - 6px) 0;background-repeat:no-repeat}
+.r14 .fr{flex:1;min-height:0;display:flex;align-items:end;padding:10px;font:500 11px/1 var(--m);letter-spacing:.06em;color:var(--ink)}
+.r14 .fr:nth-child(1){background:linear-gradient(135deg,#FF8A47,#E0560C);margin-top:14px}
+.r14 .fr:nth-child(2){background:linear-gradient(135deg,#E6EAEC,#97A1A8)}
+.r14 .fr:nth-child(3){background:linear-gradient(135deg,#3A4650,#1D2328);color:var(--tx);margin-bottom:14px}
+/* Р15 папка с вкладкой */
+.r15{display:flex;flex-direction:column}
+.r15 .tab{align-self:flex-start;height:30px;display:flex;align-items:center;padding:0 40px 0 14px;background:var(--stock);color:var(--ink);font:500 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 100%,0 100%)}
+.r15 .body{flex:1;background:var(--stock);color:var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.r15 ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:6px}
+.r15 li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(17,17,16,.3);padding-bottom:6px}
+/* Р16 посадочный талон */
+.r16{display:grid;grid-template-columns:1fr 30%;background:var(--paper);color:var(--ink);
+ -webkit-mask:radial-gradient(circle 12px at 70% 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 70% 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle 12px at 70% 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 70% 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
+.r16 .a{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-right:2px dashed rgba(17,17,16,.35)}
+.r16 .route{display:flex;align-items:center;gap:12px;font:600 clamp(26px,4vw,38px)/1 var(--f);letter-spacing:-.02em}
+.r16 .route i{flex:1;height:2px;background:var(--ink);position:relative;min-width:20px}
+.r16 .route i::after{content:"";position:absolute;right:-1px;top:-5px;width:10px;height:10px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg)}
+.r16 .meta{display:flex;gap:20px;flex-wrap:wrap}
+.r16 .meta div{display:grid;gap:3px}.r16 .meta span{font:500 10px/1 var(--m);letter-spacing:.08em;color:#77746E;text-transform:uppercase}.r16 .meta b{font:600 15px/1 var(--f)}
+.r16 .b{background:var(--or);padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.r16 .qr{width:64px;height:64px;background:
+ conic-gradient(var(--ink) 25%,#0000 0 50%,var(--ink) 0 75%,#0000 0) 0 0/16px 16px;outline:4px solid var(--ink);outline-offset:-4px}
+/* Р17 расписание шевронами */
+.r17{width:100%;display:grid;gap:12px}
+.r17 .tl{display:flex}
+.r17 .tl div{flex:1;min-width:0;height:72px;margin-left:-16px;padding:12px 26px 12px 30px;display:flex;flex-direction:column;justify-content:space-between;background:var(--p2);color:var(--tx);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.r17 .tl div:first-child{margin-left:0;padding-left:16px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.r17 .tl div.a{background:var(--or);color:var(--ink)}
+.r17 .tl b{font:600 15px/1.1 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r17 .tl span{font:500 10px/1 var(--m);letter-spacing:.06em;opacity:.75}
+/* Р18 перфолента */
+.r18{width:100%;background:var(--stock);color:var(--ink);padding:34px 22px 20px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
+ -webkit-mask:radial-gradient(circle 4px at 50% 14px,#0000 95%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 4px at 50% 14px,#0000 95%,#000) 0 0/14px 100% repeat-x}
+.r18 .holes{position:absolute;left:22px;right:22px;top:24px;height:6px;background:radial-gradient(circle 2px,var(--ink) 95%,#0000) 0 0/10px 6px repeat-x;opacity:.5}
+.r18 .n{font:600 44px/.9 var(--f);letter-spacing:-.03em}
+/* Р19 модуль 2×2 */
+.r19{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+.r19>div{padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.r19 .q1{background:var(--or);color:var(--ink);clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px)}
+.r19 .q2{background:var(--p2);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.r19 .q3{background:var(--paper);color:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px))}
+.r19 .q4{background:repeating-linear-gradient(-45deg,var(--or) 0 3px,transparent 3px 8px),var(--p1);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.r19 b{font:600 30px/1 var(--f)}
+/* Р20 чип */
+.r20{position:relative;padding:16px}
+.r20 .pins{position:absolute;inset:0;background:
+ linear-gradient(var(--tx2) 0 0) 0 0/16px 4px,linear-gradient(var(--tx2) 0 0) 100% 0/16px 4px;}
+.r20::before,.r20::after{content:"";position:absolute;top:30px;bottom:30px;width:16px;background:repeating-linear-gradient(#0000 0 10px,var(--tx2) 10px 14px)}
+.r20::before{left:0}.r20::after{right:0}
+.r20 .die{position:absolute;inset:16px;background:var(--p2);padding:18px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
+.r20 .die::before{content:"";position:absolute;inset:auto 18px 18px auto;width:46px;height:46px;background:repeating-linear-gradient(0deg,var(--or) 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,var(--or) 0 2px,transparent 2px 6px);opacity:.8}
+/* Р21 загнутый угол 45° */
+.r21{position:relative;background:var(--or);color:var(--ink);padding:20px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%);transition:clip-path .3s}
+.r21::after{content:"";position:absolute;right:0;bottom:0;width:56px;height:56px;background:linear-gradient(-45deg,#0000 50%,var(--or2) 50%);transition:width .3s,height .3s}
+.r21:hover{clip-path:polygon(0 0,100% 0,100% calc(100% - 84px),calc(100% - 84px) 100%,0 100%)}
+.r21:hover::after{width:84px;height:84px}
+.r21 b{font:600 30px/1 var(--f);letter-spacing:-.02em}
+/* Р22 иллюминатор */
+.r22{background:var(--p2);position:relative;padding:16px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.r22 .port{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB27A,var(--or) 30%,#7A2C05 72%,#07090A 73%);box-shadow:0 0 0 8px #1D2328,0 0 0 10px var(--tx2),inset 0 0 30px #000}
+.r22 .port::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle 3px,var(--tx2) 90%,#0000) 50% 0/6px 6px no-repeat,radial-gradient(circle 3px,var(--tx2) 90%,#0000) 50% 100%/6px 6px no-repeat,radial-gradient(circle 3px,var(--tx2) 90%,#0000) 0 50%/6px 6px no-repeat,radial-gradient(circle 3px,var(--tx2) 90%,#0000) 100% 50%/6px 6px no-repeat}
+.r22 .top,.r22 .bot{position:relative;display:flex;justify-content:space-between}
+@media (max-width:560px){.r16{grid-template-columns:1fr 34%}.r16 .meta{gap:12px}.r17 .tl div{padding-left:24px;padding-right:20px}.r17 .tl div:nth-child(4){display:none}}
+/* К21–К23 «Калибровка»: полупрозрачная плашка, тонкая рамка, засечки и пунктирные направляющие */
+.calw{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:22px;padding:26px 0;flex-wrap:wrap}
+.calw::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(230,234,236,.14);pointer-events:none}
+.calw .vl{position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed rgba(230,234,236,.1);pointer-events:none}
+.cal{position:relative;z-index:1;border:1px solid rgba(230,234,236,.55);background:rgba(120,110,104,.28);color:#D9CFC8;font:400 15px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;padding:20px 36px;cursor:pointer;backdrop-filter:blur(3px);transition:background .25s,color .25s,border-color .25s}
+.cal::before,.cal::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;transition:all .25s}
+.cal::before{left:-5px;top:-5px;border-left:1px solid #D9CFC8;border-top:1px solid #D9CFC8}
+.cal::after{right:-5px;bottom:-5px;border-right:1px solid #D9CFC8;border-bottom:1px solid #D9CFC8}
+.cal:hover{background:rgba(160,146,136,.42);color:#fff;border-color:#fff}
+.cal:hover::before{left:-9px;top:-9px}.cal:hover::after{right:-9px;bottom:-9px}
+.cal .cur{display:inline-block;width:.6em;height:1em;vertical-align:-2px;margin-left:4px;background:currentColor;animation:pulse 1s steps(1) infinite}
+.calst{position:relative;z-index:1;font:400 12px/1.25 var(--m);letter-spacing:.1em;text-transform:uppercase;color:#B8AEA7;background:#0E1214;padding:2px 4px}
+.calst i{font-style:normal;color:#3BE37A}
+/* К22 удержание */
+.cal.hold{overflow:hidden;isolation:isolate}
+.cal.hold .fill{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,106,26,.85) 0 3px,rgba(255,106,26,.45) 3px 7px);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .3s}
+.cal.hold.ing .fill{transform:scaleX(1);transition:transform 1.4s linear}
+.cal.hold.done{background:var(--or);color:var(--ink);border-color:var(--or)}
+/* К23 прицел */
+.cal.aim{padding:18px 30px;background:rgba(20,24,27,.6)}
+.cal.aim .t{position:absolute;background:#D9CFC8;transition:all .3s}
+.cal.aim .t.h1,.cal.aim .t.h2{top:50%;height:1px;width:26px}
+.cal.aim .t.h1{right:calc(100% + 6px)}.cal.aim .t.h2{left:calc(100% + 6px)}
+.cal.aim .t.v1,.cal.aim .t.v2{left:50%;width:1px;height:16px}
+.cal.aim .t.v1{bottom:calc(100% + 6px)}.cal.aim .t.v2{top:calc(100% + 6px)}
+.cal.aim:hover .t.h1{right:calc(100% + 1px);width:14px}.cal.aim:hover .t.h2{left:calc(100% + 1px);width:14px}
+.cal.aim:hover .t.v1{bottom:calc(100% + 1px);height:10px}.cal.aim:hover .t.v2{top:calc(100% + 1px);height:10px}
+.k14,.k15 button,.steps span,.k11{white-space:nowrap}
+.r19 .q4 .lab{background:var(--p1);align-self:flex-start;padding:2px 4px}
+.k2 .l{padding:0 54px 0 18px}
+.k11{padding:0 36px 0 32px}.k11:hover{padding-left:38px;padding-right:30px}
+.k14{gap:10px;padding-left:16px;padding-right:16px}.k14 .mono2{padding-left:10px}
+.k15 button{padding:0 22px 0 16px}.k15 button.on{padding-right:30px}.k15 button+button.on{padding-left:30px}
+.steps span{padding:0 14px 0 26px;font-size:11px}.steps span:first-child{padding-left:12px}
+@media (max-width:560px){.r16{grid-template-columns:1fr;-webkit-mask:none;mask:none}.r16 .a{border-right:0;border-bottom:2px dashed rgba(17,17,16,.35)}.r16 .b{flex-direction:row;align-items:center}
+.r17 .tl div{padding:10px 10px 10px 26px}.r17 .tl div:first-child{padding-left:12px}.r17 .tl b{font-size:13px}}
+/* ===== Светлый HUD (реф: бледно-голубой экран в тёмно-синей раме). Все срезы 45° ===== */
+.lhud{--l0:#EEF1F6;--l1:#F7F9FC;--l2:#E1E6EE;--lsh:rgba(118,132,152,.17);--ln:#1C2430;--ln2:#2E3947;--lline:#C3CBD6;--lt:#1C2430;--lt2:#677283;
+ background:var(--l0);color:var(--lt);margin-top:96px;padding:40px max(16px,3vw) 56px;border-radius:0;position:relative;
+ clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+.lhud .sec-h{border-color:var(--lline)}.lhud h2{color:var(--lt)}
+.lhud .item{background:var(--l1);border-color:var(--lline)}
+.lhud .item .cap p{color:var(--lt2)}.lhud .item .cap b{color:var(--ln)}
+.lhud .pick{color:var(--lt2);border-color:var(--lline)}.lhud .pick:hover{color:var(--lt)}
+.lhud .item.on{border-color:var(--or)}
+.lhud .pal{display:flex;flex-wrap:wrap;gap:8px}
+.lhud .pal div{font:500 11px/1.3 var(--m);letter-spacing:.06em;color:var(--lt2);display:grid;gap:6px;min-width:92px}
+.lhud .pal span{height:40px;box-shadow:inset 0 0 0 1px var(--lline);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.lm{font:500 11px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--lt2)}
+/* общие детали */
+.lbr{position:absolute;width:14px;height:14px;border:0 solid var(--ln)}
+.lbr.tl{left:12px;top:12px;border-width:2px 0 0 2px}.lbr.tr{right:12px;top:12px;border-width:2px 2px 0 0}
+.lbr.bl{left:12px;bottom:12px;border-width:0 0 2px 2px}.lbr.br{right:12px;bottom:12px;border-width:0 2px 2px 0}
+.lpl{position:absolute;font:300 16px/1 var(--m);color:var(--ln2);opacity:.7}
+.lsl{position:absolute;width:26px;height:26px;background:repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 7px)}
+.lsl.k{background:repeating-linear-gradient(-45deg,var(--ln) 0 2px,transparent 2px 7px)}
+.ldots{position:absolute;width:42px;height:14px;background:radial-gradient(circle 1.6px,var(--lline) 95%,#0000) 0 0/7px 7px}
+.lhs{position:absolute;height:22px;background:repeating-linear-gradient(45deg,transparent 0 9px,var(--lline) 9px 10px,transparent 10px 15px,var(--lline) 15px 16px,transparent 16px 22px)}
+.lsh{position:absolute;background:var(--lsh)}
+.lbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border:0;cursor:pointer;font:500 14px/1 var(--f);letter-spacing:.02em;background:var(--ln);color:#F2F5F9;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s}
+.lbtn:hover{background:var(--ln2)}
+/* Ф1 экран */
+.L1{position:relative;width:100%;aspect-ratio:16/9.4;background:var(--ln);padding:16px;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+.L1 .scr{position:relative;height:100%;background:linear-gradient(180deg,#E9EDF3,#F6F8FB);overflow:hidden;
+ clip-path:polygon(0 30px,30px 0,100% 0,100% 36%,calc(100% - 12px) calc(36% + 12px),calc(100% - 12px) 70%,100% calc(70% + 12px),100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%)}
+.L1 .in{position:absolute;inset:8% 9%;border:1px solid var(--lline);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.L1 .tx{position:absolute;left:9%;bottom:16%;max-width:58%;display:grid;gap:12px}
+.L1 h3{margin:0;font:600 clamp(22px,3.4vw,40px)/1 var(--f);letter-spacing:-.02em;color:var(--lt)}
+/* Ф2 вертикальная карточка */
+.L2{position:relative;width:100%;max-width:290px;aspect-ratio:3/4.1;background:var(--l1);padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+ box-shadow:inset 0 0 0 1px var(--lline);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.L2 .edge{position:absolute;right:0;top:0;width:40px;height:40px;background:linear-gradient(225deg,transparent 0 calc(50% - .7px),var(--lline) calc(50% - .7px) calc(50% + .7px),transparent 0)}
+.L2 .vis{position:relative;flex:1;margin:16px 0;background:var(--l2);clip-path:polygon(0 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%)}
+.L2 .vis .lsh{left:14%;top:18%;width:60%;height:60%;background:rgba(28,36,48,.12);clip-path:polygon(30px 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%,0 30px)}
+.L2 .num{position:absolute;right:14px;bottom:10px;font:600 54px/1 var(--f);color:var(--ln);letter-spacing:-.03em}
+.L2 h3{margin:0;font:600 24px/1.05 var(--f);letter-spacing:-.01em}
+/* Ф3 набор кнопок */
+.L3{display:grid;gap:18px;justify-items:center}
+.L3 .w{position:relative;display:inline-flex;align-items:center;gap:10px}
+.L3 .ol{background:transparent;color:var(--ln);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.L3 .ol:hover{background:var(--ln);color:#F2F5F9}
+.L3 .gh{background:var(--lsh);color:var(--ln);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);padding-right:36px}
+.L3 .gh:hover{background:rgba(118,132,152,.32)}
+/* Ф4 квадрат-цифра */
+.L4{position:relative;width:100%;max-width:270px;aspect-ratio:1;background:var(--l1);box-shadow:inset 0 0 0 1px var(--lline);padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+ clip-path:polygon(24px 0,100% 0,100% 100%,0 100%,0 24px)}
+.L4 .lsh.a{right:-20%;bottom:-10%;width:85%;height:70%;clip-path:polygon(40% 0,100% 0,100% 100%,0 100%,0 40%)}
+.L4 .lsh.b{left:-10%;bottom:-25%;width:45%;height:55%;clip-path:polygon(0 0,100% 100%,0 100%)}
+.L4 b{position:relative;font:600 84px/.9 var(--f);letter-spacing:-.04em;color:var(--ln)}
+/* Ф5 горизонтальная с язычком */
+.L5{position:relative;width:100%;display:flex;flex-direction:column}
+.L5 .tab{align-self:flex-start;height:28px;padding:0 38px 0 14px;display:flex;align-items:center;background:var(--ln);color:#F2F5F9;font:500 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,0 100%)}
+.L5 .body{position:relative;min-height:170px;background:var(--l1);box-shadow:inset 0 0 0 1px var(--lline),inset 0 2px 0 var(--ln);padding:22px 22px 22px 22px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.L5 .av{width:88px;height:88px;background:linear-gradient(160deg,#B9C2CF,#8994A4);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.L5 q{font:500 18px/1.3 var(--f);quotes:"«" "»"}
+/* Ф6 форма заявки */
+.L6{position:relative;width:100%;max-width:340px;background:var(--l1);box-shadow:inset 0 0 0 1px var(--lline);padding:26px 22px 22px;display:grid;gap:12px;
+ clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.L6 .f{display:grid;gap:6px}
+.L6 input{width:100%;box-sizing:border-box;height:42px;background:var(--l0);border:0;box-shadow:inset 0 0 0 1px var(--lline);padding:0 12px;font:15px var(--f);color:var(--lt);outline:none;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.L6 input:focus{box-shadow:inset 0 0 0 1.5px var(--ln)}
+.L6 .lbtn{width:100%;justify-content:space-between;margin-top:4px}
+/* Ф7 вкладки */
+.L7{display:flex;background:var(--l2);padding:4px;gap:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);max-width:100%;overflow:hidden}
+.L7 button{border:0;background:none;height:36px;padding:0 16px;font:500 13px/1 var(--f);color:var(--lt2);cursor:pointer;white-space:nowrap}
+.L7 button.on{background:var(--l1);color:var(--lt);box-shadow:inset 0 -2px 0 var(--ln);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+/* Ф8 статус-полоса */
+.L8{width:100%;max-width:320px;display:grid;gap:10px}
+.L8 .bar{height:16px;background:var(--l2);position:relative;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.L8 .bar i{position:absolute;inset:0 38% 0 0;background:repeating-linear-gradient(-45deg,var(--ln) 0 3px,var(--ln2) 3px 7px)}
+.L8 .row{display:flex;justify-content:space-between}
+.L8 .ticks{height:8px;background:repeating-linear-gradient(90deg,var(--lline) 0 1px,transparent 1px 10%)}
+/* Ф9 рамка медиа */
+.L9{position:relative;width:100%;aspect-ratio:16/10;max-height:240px;padding:14px;background:var(--l1);box-shadow:inset 0 0 0 1px var(--lline)}
+.L9 .media{position:absolute;inset:26px;background:linear-gradient(150deg,#AEB8C6,#6E7A8C);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));display:grid;place-items:center}
+.L9 .play{width:56px;height:56px;background:rgba(247,249,252,.9);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;color:var(--ln);font-size:14px}
+.L9 .rec{position:absolute;left:38px;top:36px;color:#fff;display:flex;align-items:center;gap:6px}
+.L9 .rec::before{content:"";width:8px;height:8px;background:#FF6A1A;animation:pk-pulse 1.2s infinite}
+/* Ф10 уведомление */
+.L10{position:relative;width:100%;max-width:330px;background:var(--ln);color:#E9EEF4;padding:16px 18px 16px 58px;display:grid;gap:4px;
+ clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.L10 .ic{position:absolute;left:16px;top:16px;width:28px;height:28px;background:#F2F5F9;color:var(--ln);display:grid;place-items:center;font:600 14px var(--m);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.L10 .lm{color:#97A3B3}
+.L10 .lsl{right:10px;bottom:10px;width:20px;height:20px;opacity:.5}
+/* Ф11 разделитель-шина */
+.L11{width:100%;display:grid;gap:14px}
+.L11 .bus{position:relative;height:28px;display:flex;align-items:center}
+.L11 .bus::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--lline)}
+.L11 .bus span{position:relative;background:var(--l1);padding:0 10px}
+.L11 .bus .blk{margin-left:auto;width:110px;height:12px;background:var(--ln);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.L11 .bus .blk2{width:60px;height:12px;margin-left:8px;box-shadow:inset 0 0 0 1px var(--ln);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);background:transparent}
+@keyframes pk-pulse{50%{opacity:.3}}
+@media (max-width:560px){.L1{aspect-ratio:auto;min-height:340px}.L1 .tx{max-width:82%;bottom:12%}.L5 .body{grid-template-columns:1fr}.L5 .av{width:64px;height:64px}.lhud{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}}
+/* ===== Приборная панель (реф: стальной синий + чёрные панели, дорожки, подсветка). Срезы 45° ===== */
+.ipan{--s0:#5F8DB0;--s1:#7AA3C2;--s2:#3F6788;--d0:#0F1316;--d1:#171C21;--d2:#20272E;--tr:#5C7D96;--gl:#9AD6FF;--it:#E3EDF4;--it2:#8FA3B3;
+ margin-top:96px;padding:40px max(16px,3vw) 56px;background:linear-gradient(160deg,var(--s1),var(--s0) 45%,var(--s2));color:var(--it)}
+.ipan .sec-h{border-color:rgba(255,255,255,.3)}.ipan h2{color:#0F1316}
+.ipan .item{background:rgba(15,19,22,.86);border-color:rgba(154,214,255,.18)}
+.ipan .item .cap p{color:var(--it2)}.ipan .item .cap b{color:var(--gl)}
+.ipan .pick{color:var(--it2);border-color:rgba(154,214,255,.25)}
+.ipan .pal{display:flex;flex-wrap:wrap;gap:8px}
+.ipan .pal div{font:500 11px/1.3 var(--m);letter-spacing:.06em;color:#0F1316;display:grid;gap:6px;min-width:92px}
+.ipan .pal span{height:40px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.im{font:500 11px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--it2)}
+.iscrew{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1B2127 0 9px,#0B0E10 10px 11px,#262E35 12px 14px,transparent 15px)}
+.iled{width:7px;height:7px;border-radius:50%;background:var(--gl);box-shadow:0 0 6px 2px rgba(154,214,255,.7)}
+.isq{position:absolute;width:8px;height:8px;background:#5C7D96}.isq.o{background:none;box-shadow:inset 0 0 0 1.5px #5C7D96}
+/* слот-капсула (вдавленная) */
+.islot{display:flex;align-items:center;gap:14px;padding:10px;border-radius:999px;background:var(--d0);box-shadow:inset 0 4px 10px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.06),0 0 0 1px var(--tr)}
+.iknob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2A3138,#121619 70%);box-shadow:0 0 0 1px #05070A,0 3px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);position:relative;cursor:pointer;border:0;padding:0;transition:transform .3s}
+.iknob::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:3px;border-radius:50%;background:var(--it2);transform:translateX(-50%)}
+.iknob.on::after{background:var(--gl);box-shadow:0 0 6px var(--gl)}
+.iknob:hover{transform:rotate(40deg)}
+/* И1 приборный блок */
+.I1{position:relative;width:100%;aspect-ratio:16/9.2;min-height:360px;background:linear-gradient(160deg,var(--s1),var(--s0) 50%,var(--s2));overflow:hidden}
+.I1 .pn{position:absolute;inset:16% 0 14% 0;background:linear-gradient(180deg,var(--d1),var(--d0));
+ clip-path:polygon(0 0,46% 0,calc(46% + 70px) 70px,100% 70px,100% calc(100% - 80px),calc(62% + 80px) calc(100% - 80px),62% 100%,0 100%)}
+.I1 .glow{position:absolute;top:calc(16% + 66px);left:calc(46% + 80px);right:3%;height:4px;background:var(--gl);border-radius:2px;box-shadow:0 0 14px 4px rgba(154,214,255,.55),0 10px 40px 10px rgba(154,214,255,.18)}
+.I1 svg.tr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.I1 .tx{position:absolute;left:7%;top:calc(16% + 34px);display:grid;gap:10px;max-width:40%}
+.I1 h3{margin:0;font:600 clamp(22px,3.2vw,38px)/1 var(--f);letter-spacing:-.02em;color:var(--it)}
+.I1 .grill{position:absolute;left:7%;bottom:calc(14% + 22%);width:70px;height:56px;background:repeating-linear-gradient(90deg,#05070A 0 3px,transparent 3px 8px)}
+.I1 .islot{position:absolute;left:4%;bottom:calc(14% + 8%)}
+.I1 .ledrail{position:absolute;left:3%;bottom:calc(14% - 3px);width:34%;height:20px;border-radius:999px;background:#0A0D10;box-shadow:0 0 0 1px var(--tr);display:flex;align-items:center;gap:10px;padding:0 10px}
+.I1 .ledrail .iled:last-child{margin-left:auto}
+.I1 .ruler{position:absolute;right:20%;top:calc(16% + 100px);height:34%;width:14px;border-left:1px solid var(--tr);background:repeating-linear-gradient(180deg,var(--tr) 0 1px,transparent 1px 12px) 0 0/8px 100% no-repeat}
+.I1 .ruler::after{content:"";position:absolute;left:-14px;top:12%;border:5px solid transparent;border-left:7px solid var(--tr)}
+.I1 .lowpill{position:absolute;left:12%;right:12%;bottom:-36px;height:70px;border-radius:999px;background:var(--s2);box-shadow:inset 0 6px 14px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25)}
+.I1 .ibtn{position:absolute;right:5%;bottom:calc(14% + 104px)}
+/* И2 кнопка-капсула вдавленная */
+.ibtn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px 0 18px;border:0;border-radius:999px;cursor:pointer;background:var(--d0);color:var(--it);font:500 14px/1 var(--f);letter-spacing:.02em;
+ box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 0 1px var(--tr);transition:box-shadow .25s,color .25s}
+.ibtn:hover{color:#fff;box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 0 1px var(--gl),0 0 18px rgba(154,214,255,.35)}
+.ibtn .iled{flex:none}
+/* И3 стальная кнопка со ступенью */
+.isteel{position:relative;display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 30px 0 22px;border:0;cursor:pointer;font:600 15px/1 var(--f);color:#0F1316;background:linear-gradient(180deg,#8DB2CE,#5F8DB0);
+ clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.isteel::after{content:"";position:absolute;left:16px;right:40px;bottom:0;height:3px;background:var(--gl);box-shadow:0 0 10px var(--gl);opacity:0;transition:opacity .25s}
+.isteel:hover::after{opacity:1}
+.isteel .sq{width:8px;height:8px;background:#0F1316}
+/* И5 модуль */
+.I5{position:relative;width:100%;max-width:300px;aspect-ratio:3/4;background:linear-gradient(180deg,var(--d2),var(--d0));padding:22px;display:flex;flex-direction:column;gap:12px;
+ clip-path:polygon(0 0,calc(100% - 60px) 0,100% 60px,100% 100%,0 100%)}
+.I5 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.I5 .px{width:52px;height:30px;background:#2A3138;display:grid;place-items:center;font:600 13px/1 var(--m);letter-spacing:.08em;color:#C7D3DC;box-shadow:inset 0 0 0 1px #48545F}
+.I5 h3{margin:0;font:600 24px/1.05 var(--f);color:var(--it)}
+.I5 .grill{width:72px;height:44px;margin-top:auto;background:repeating-linear-gradient(90deg,#05070A 0 3px,transparent 3px 8px)}
+/* И6 стальная карточка с тёмной вставкой */
+.I6{position:relative;width:100%;max-width:300px;aspect-ratio:3/4;background:linear-gradient(170deg,var(--s1),var(--s0));padding:16px;display:flex;flex-direction:column;gap:14px;color:#0F1316;
+ clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.I6 .ins{flex:1;position:relative;background:var(--d1);color:var(--it);padding:18px;display:flex;flex-direction:column;justify-content:space-between;
+ clip-path:polygon(0 0,55% 0,calc(55% + 30px) 30px,100% 30px,100% 100%,0 100%)}
+.I6 .ins::before{content:"";position:absolute;top:26px;left:calc(55% + 36px);right:12px;height:3px;background:var(--gl);box-shadow:0 0 10px 2px rgba(154,214,255,.5);border-radius:2px}
+.I6 b{font:600 58px/.9 var(--f);letter-spacing:-.03em}
+/* И7 ручки-выбор */
+.I7{display:grid;gap:14px;justify-items:center}
+.I7 .islot{padding:8px 18px 8px 8px}
+/* И8 шкала */
+.I8{position:relative;width:100%;max-width:300px;height:190px;background:var(--d1);clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%);padding:18px 18px 18px 70px}
+.I8 .sc{position:absolute;left:28px;top:18px;bottom:18px;width:16px;border-left:1px solid var(--tr);background:repeating-linear-gradient(180deg,var(--tr) 0 1px,transparent 1px 10px) 0 0/7px 100% no-repeat,repeating-linear-gradient(180deg,var(--tr) 0 1px,transparent 1px 50px) 0 0/14px 100% no-repeat}
+.I8 .ptr{position:absolute;left:44px;top:38%;width:0;height:0;border:6px solid transparent;border-right:9px solid var(--gl);filter:drop-shadow(0 0 4px var(--gl));animation:pk-ptr 3s ease-in-out infinite alternate}
+@keyframes pk-ptr{to{top:62%}}
+.I8 b{display:block;font:600 52px/1 var(--f);color:var(--it);letter-spacing:-.03em;margin-top:10px}
+/* И9 поле-слот */
+.I9{width:100%;max-width:320px;display:grid;gap:8px}
+.I9 .islot{padding:6px 6px 6px 20px}
+.I9 input{flex:1;min-width:0;width:0;background:none;border:0;outline:none;color:var(--it);font:15px var(--f)}
+.I9 input::placeholder{color:#5F7384}
+.I9 .go{width:38px;height:38px;border-radius:50%;border:0;background:var(--gl);color:#0F1316;font:600 16px var(--m);cursor:pointer;box-shadow:0 0 12px rgba(154,214,255,.6)}
+/* И10 разделитель-переход между блоками */
+.I10{position:relative;width:100%;height:150px;background:linear-gradient(160deg,var(--s1),var(--s0))}
+.I10::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--d0);clip-path:polygon(0 50px,38% 50px,calc(38% + 50px) 0,100% 0,100% 100%,0 100%)}
+.I10::after{content:"";position:absolute;left:calc(38% + 58px);right:4%;top:calc(38% - 6px);height:3px;background:var(--gl);border-radius:2px;box-shadow:0 0 12px 3px rgba(154,214,255,.5)}
+.I10 .isq{bottom:18px}
+@media (max-width:560px){.I1{aspect-ratio:auto;min-height:520px}.I1 .pn{inset:10% 0 10% 0;clip-path:polygon(0 0,40% 0,calc(40% + 40px) 40px,100% 40px,100% calc(100% - 50px),calc(55% + 50px) calc(100% - 50px),55% 100%,0 100%)}
+ .I1 .glow{top:calc(10% + 36px);left:calc(40% + 48px)}.I1 .tx{max-width:86%;top:calc(10% + 60px)}.I1 .ruler,.I1 .grill{display:none}.I1 .ibtn{left:7%;right:auto;bottom:calc(10% + 150px)}.I1 .islot{bottom:calc(10% + 60px)}.I1 .ledrail{width:60%;bottom:calc(10% + 20px)}}
+
+/* контур по форме среза: фон = цвет линии, ::before = заливка внутри */
+.L2,.L4,.L6,.L5 .body,.L3 .ol{isolation:isolate;box-shadow:none!important;background:var(--lline)}
+.L3 .ol{background:var(--ln)}
+.L2::before,.L4::before,.L6::before,.L5 .body::before,.L3 .ol::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--l1);clip-path:inherit}
+.L3 .ol{position:relative}.L3 .ol::before{inset:1.5px;transition:opacity .2s}.L3 .ol:hover::before{opacity:0}
+.L5 .body::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ln)}
+.L2 .num{right:auto;left:14px}
+.L11 .bus .blk2{background:repeating-linear-gradient(-45deg,var(--ln) 0 2px,transparent 2px 6px)}
+/* ===== Папки и вырезы. Все наклоны 45° ===== */
+.pfold{--gl:rgba(255,255,255,.22);--gr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.poster{position:relative;width:100%;min-height:420px;display:grid;place-items:center;padding:40px 16px;overflow:hidden;background:radial-gradient(120% 70% at 50% 110%,#FF6A1A 0,#8A2E06 30%,#1A0C05 60%,#07090A 80%)}
+.poster.blue{background:radial-gradient(120% 70% at 50% 110%,#3C7CC0 0,#173A63 35%,#0A1422 62%,#07090A 82%)}
+.poster::after{content:"";position:absolute;inset:0;background:var(--gr);opacity:.12;mix-blend-mode:overlay;pointer-events:none}
+.poster .ph{position:absolute;font:500 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:#E6EAEC}
+/* П1 стеклянная папка */
+.fold{--t:28px;position:relative;width:min(300px,100%);aspect-ratio:3/3.6;isolation:isolate;padding:44px 24px 46px;display:flex;flex-direction:column;justify-content:space-between;
+ background:var(--gl);clip-path:polygon(0 var(--t),52% var(--t),calc(52% + var(--t)) 0,100% 0,100% calc(100% - var(--t)),calc(45% + var(--t)) calc(100% - var(--t)),45% 100%,0 100%)}
+.fold::before{content:"";position:absolute;inset:1px;z-index:-1;clip-path:inherit;background:linear-gradient(155deg,#3A3E42 0,#17191B 45%,#0E0F10);}
+.fold::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gr);opacity:.18;mix-blend-mode:overlay}
+.fold .who{position:absolute;right:16px;top:7px;font:500 13px/1 var(--f);color:#C9CDD0}
+.fold .who b{font-weight:500;color:#fff}
+.fold p{margin:0;font:400 clamp(26px,3vw,32px)/1.02 var(--f);letter-spacing:-.01em;color:#9CA2A7}
+.fold p span{color:#E6EAEC}
+.fold .num{font:300 clamp(64px,8vw,92px)/.9 var(--f);letter-spacing:-.04em;background:linear-gradient(100deg,#FF6A1A 20%,#FFB080 70%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,106,26,.55))}
+.fold .dots{position:absolute;left:16px;bottom:9px;display:flex;gap:6px}
+.fold .dots i{width:9px;height:9px;border-radius:50%;background:#FF6A1A;box-shadow:0 0 8px #FF6A1A}
+.fold .dots i.off{background:#050505;box-shadow:inset 0 0 0 1px #333}
+.fold.paper::before{background:linear-gradient(155deg,#F4F3F0,#DEDDD8)}
+.fold.paper::after{opacity:.5;mix-blend-mode:multiply;filter:invert(1)}
+.fold.paper p{color:#8E8C88}.fold.paper p span{color:#1C1C1A}.fold.paper .who{color:#6E6C68}.fold.paper .who b{color:#1C1C1A}
+.fold.paper .num{background:linear-gradient(100deg,#1D4F8C 10%,#3C7CC0 60%,#9AC8F2);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px rgba(60,124,192,.6))}
+.fold.paper .dots i{background:#3C7CC0;box-shadow:0 0 8px #3C7CC0}.fold.paper .dots i.off{background:#1C1C1A;box-shadow:none}
+.fold{transition:transform .35s cubic-bezier(.53,0,0,1)}.fold:hover{transform:translateY(-6px)}
+/* П3 отзыв со срезом и полутоном */
+.halft{position:absolute;width:160%;height:110px;left:-30%;background:radial-gradient(circle 1.6px,#FF6A1A 92%,#0000) 0 0/6px 6px;transform:rotate(-45deg);
+ -webkit-mask:linear-gradient(90deg,#0000,#000 30%,#000 60%,#0000);mask:linear-gradient(90deg,#0000,#000 30%,#000 60%,#0000);opacity:.85}
+.rev{--t:44px;position:relative;width:min(330px,100%);min-height:380px;isolation:isolate;padding:30px 26px;display:flex;flex-direction:column;gap:18px;background:var(--gl);
+ clip-path:polygon(0 0,calc(100% - var(--t)) 0,100% var(--t),100% 100%,0 100%)}
+.rev::before{content:"";position:absolute;inset:1px;z-index:-1;clip-path:inherit;background:linear-gradient(160deg,#6E2408 0,#2A1A14 45%,#1C1C1C)}
+.rev::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gr);opacity:.14;mix-blend-mode:overlay}
+.rev .sc{display:flex;align-items:center;gap:14px;font:500 30px/1 var(--m);color:#fff}
+.rev .sc i{font-style:normal;font-size:16px;letter-spacing:3px}
+.rev q{margin-top:auto;font:400 16px/1.45 var(--m);color:#E6E2DE;quotes:none}
+.rev .au{display:flex;gap:10px;align-items:center;font-size:14px;color:#fff}
+.rev .au span{width:34px;height:34px;background:linear-gradient(160deg,#C9C2BA,#6C625A);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.rev .au small{display:block;color:#A8A29C;font-size:12px}
+/* фото-заглушка: силуэт на оранжевом */
+.sil{position:absolute;inset:0;background:radial-gradient(55% 60% at 55% 45%,#FF6A1A,#B03A06 45%,#2A0E03 80%)}
+.sil::before{content:"";position:absolute;left:34%;top:14%;width:34%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:#050505;box-shadow:0 0 0 0 #050505}
+.sil::after{content:"";position:absolute;left:22%;top:52%;width:58%;height:70%;border-radius:45% 45% 0 0;background:#050505}
+.sil.b{background:radial-gradient(60% 60% at 45% 40%,#C9C3BC,#6B635B 60%,#221E1B)}
+.sil.c{background:radial-gradient(60% 60% at 50% 40%,#FF9A5A,#E2560E 50%,#3A1203)}
+/* П4 фото + папка поверх */
+.memo{position:relative;width:min(320px,100%);aspect-ratio:1/1.05;padding:12px;background:#050505;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.memo .win{position:relative;height:100%;overflow:hidden;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.memo .tt{position:absolute;right:18px;top:18px;font:500 17px/1.1 var(--f);color:#fff;text-align:left}
+.memo .fl{--t:34px;position:absolute;left:0;right:0;bottom:0;height:58%;background:#222120;padding:18px 20px;display:flex;flex-direction:column;
+ clip-path:polygon(0 0,44% 0,calc(44% + var(--t)) var(--t),100% var(--t),100% 100%,0 100%);transition:height .35s cubic-bezier(.53,0,0,1)}
+.memo:hover .fl{height:50%}
+.memo .fl b{font:600 18px/1.2 var(--f);color:#fff}.memo .fl span{color:#8E8A86;font-size:16px}
+.memo .fl .bt{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;color:#fff}
+.memo .fl .bt strong{font:500 40px/1 var(--f);letter-spacing:-.02em}.memo .fl .bt small{font-size:15px;color:#8E8A86;margin-left:6px}
+/* П5 веер */
+.fan{position:relative;width:min(380px,100%);height:340px}
+.fan .c{position:absolute;left:50%;top:10px;width:150px;height:190px;margin-left:-75px;border:3px solid #fff;overflow:hidden;transition:transform .45s cubic-bezier(.53,0,0,1);
+ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.fan .c1{transform:translate(-70px,26px) rotate(-14deg)}.fan .c3{transform:translate(70px,26px) rotate(14deg)}
+.fan:hover .c1{transform:translate(-104px,30px) rotate(-20deg)}.fan:hover .c3{transform:translate(104px,30px) rotate(20deg)}.fan:hover .c2{transform:translateY(-12px)}
+.fan .fl{--t:24px;position:absolute;left:6%;right:6%;bottom:0;height:130px;background:#222120;padding:16px 22px;display:flex;flex-direction:column;
+ clip-path:polygon(0 0,40% 0,calc(40% + var(--t)) var(--t),100% var(--t),100% calc(100% - 50px),calc(100% - 50px) 100%,50px 100%,0 calc(100% - 50px))}
+.fan .fl b{font:600 16px/1.2 var(--f);color:#fff}.fan .fl span{color:#8E8A86;font-size:14px}
+.fan .fl .bt{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;color:#fff;padding:0 30px}
+.fan .fl .bt strong{font:500 32px/1 var(--f)}.fan .fl .bt small{font-size:13px;color:#8E8A86;margin-left:6px}
+/* П6–П8 проект с вырезами (метки живут в вырезах) */
+.cutp{display:block;--h:44px;--w1:150px;--w2:230px;position:relative;width:100%;aspect-ratio:1/1;max-width:440px}
+.cutp .img{position:absolute;inset:0;overflow:hidden;
+ clip-path:polygon(0 var(--h),var(--w1) var(--h),calc(var(--w1) + var(--h)) 0,100% 0,100% calc(100% - var(--h)),calc(100% - var(--w2)) calc(100% - var(--h)),calc(100% - var(--w2) - var(--h)) 100%,0 100%)}
+.cutp .img>*{transition:transform .6s cubic-bezier(.53,0,0,1)}
+.cutp:hover .img>*{transform:scale(1.05)}
+.cutp .cl1,.cutp .cl2{position:absolute;height:var(--h);display:flex;align-items:center;font:500 14px/1 var(--f);color:#E6EAEC;white-space:nowrap}
+.cutp .cl1{left:16px;top:0}.cutp .cl2{right:16px;bottom:0}
+.cutp .cl1 .m,.cutp .cl2 .m{font:500 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin-right:10px}
+.cutp.wide{aspect-ratio:16/8;max-width:none}
+.cutp .art{position:absolute;inset:0}
+.art.a1{background:linear-gradient(135deg,#E9E7E3,#CFCBC5)}
+.art.a1::before{content:"";position:absolute;left:42%;top:18%;width:18%;height:56%;background:#2B2A28;clip-path:polygon(30% 0,70% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.art.a1::after{content:"";position:absolute;left:12%;top:66%;width:44%;height:16%;background:rgba(40,38,36,.55);transform:skewX(-45deg);filter:blur(2px)}
+.art.a2{background:#FF6A1A}
+.art.a2::before{content:"PA";position:absolute;left:8%;bottom:-6%;font:700 clamp(90px,14vw,190px)/1 var(--f);letter-spacing:-.06em;color:#111110}
+.art.a2::after{content:"";position:absolute;right:10%;top:14%;width:30%;aspect-ratio:1;border-radius:50%;background:#111110}
+.art.a3{background:repeating-linear-gradient(-45deg,#1D2328 0 14px,#283037 14px 28px)}
+.art.a3::before{content:"";position:absolute;inset:18% 16%;background:#E6EAEC;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+.art.a3::after{content:"Mission to AI";position:absolute;inset:18% 16%;display:grid;place-items:center;font:600 clamp(18px,2.4vw,28px)/1 var(--f);color:#111110}
+.art.a4{background:radial-gradient(circle at 60% 35%,#F6F5F2,#D9D6D0 60%,#BEB9B1)}
+.art.a4::before{content:"";position:absolute;left:46%;top:26%;width:10%;height:40%;background:#2A2826;clip-path:polygon(25% 0,75% 0,100% 25%,100% 100%,0 100%,0 25%)}
+.art.a4::after{content:"";position:absolute;left:18%;top:66%;width:34%;height:9%;background:rgba(42,40,38,.6);transform:skewX(-45deg);filter:blur(1.5px)}
+.projs{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.projs .cutp{--h:38px;--w1:110px;--w2:150px;max-width:none}
+.projs .cutp .cl1,.projs .cutp .cl2{font-size:13px}
+@media (max-width:900px){.projs{grid-template-columns:1fr}}
+@media (max-width:560px){.cutp{--w2:190px}.cutp.wide{aspect-ratio:1/1}}
+.cutp.wide{--w1:240px;--w2:260px}.fan .fl .bt{padding:0 8px}
+@media (max-width:560px){.cutp.wide{--w1:200px;--w2:200px}}
+/* П9–П10 проекты со скруглёнными вырезами (реф 404): вкладки цвета фона + вогнутые углы радиальным градиентом */
+.rp{--r:18px;--cb:#0E1214;position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;isolation:isolate;color:#E6EAEC;text-decoration:none}
+.rp .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.53,0,0,1)}
+.rp:hover .art{transform:scale(1.05)}
+.rp .tb{position:absolute;z-index:2;background:var(--cb);display:flex;align-items:center;gap:10px;font:500 14px/1 var(--f);white-space:nowrap;padding:14px 18px}
+.rp .tb .m{font:500 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.rp .tb::before,.rp .tb::after{content:"";position:absolute;width:var(--r);height:var(--r)}
+.rp .tl{left:0;top:0;border-bottom-right-radius:var(--r);padding-left:16px}
+.rp .tl::before{left:100%;top:0;background:radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .5px),var(--cb) var(--r))}
+.rp .tl::after{left:0;top:100%;background:radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .5px),var(--cb) var(--r))}
+.rp .br{right:0;bottom:0;border-top-left-radius:var(--r);padding-right:16px}
+.rp .br::before{right:100%;bottom:0;background:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .5px),var(--cb) var(--r))}
+.rp .br::after{right:0;bottom:100%;background:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .5px),var(--cb) var(--r))}
+.rp .tb .ar{display:inline-block;transition:transform .3s}.rp:hover .tb .ar{transform:translateX(4px)}
+.rp.wide{aspect-ratio:16/8}
+.rp.light{--cb:#F2F1EE;color:#111110}.rp.light .tb .m{color:#77746E}
+.rgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.rp.wide{aspect-ratio:1/1}}
+/* П12–П14 проект студента: светлая рамка, подписи на рамке вдаются в фото ступенькой 45°, все стыки скруглены (путь считает скрипт) */
+.sp{box-sizing:border-box;--fr:#F2F1EE;--ft:#111110;--ft2:#77746E;position:relative;display:block;width:100%;aspect-ratio:1/1;background:var(--fr);border-radius:22px;padding:8px;color:var(--ft);text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.sp .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#ccc}
+.sp .ph .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.53,0,0,1)}
+.sp:hover .ph .art{transform:scale(1.04)}
+.sp .t{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;height:var(--th,40px);font:500 14px/1 var(--f);white-space:nowrap}
+.sp .t .m{font:500 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--ft2)}
+.sp .t1{left:24px;top:8px}.sp .t2{right:24px;bottom:8px}
+.sp .t .ar{display:inline-block;transition:transform .3s}.sp:hover .t .ar{transform:translateX(4px)}
+.sp.dark{--fr:#1D2328;--ft:#E6EAEC;--ft2:#97A1A8}
+.sp.wide{aspect-ratio:16/8.5}
+.sgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.sp.wide{aspect-ratio:1/1.05}}
+.art.a5{background:radial-gradient(circle at 62% 30%,#FBFAF8,#E4E1DC 55%,#CFCAC2)}
+.art.a5::before{content:"";position:absolute;left:44%;top:22%;width:14%;height:46%;background:#2A2826;clip-path:polygon(30% 0,70% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.art.a5::after{content:"";position:absolute;left:8%;top:68%;width:46%;height:12%;background:rgba(42,40,38,.62);transform:skewX(-45deg);filter:blur(1.5px)}
+</style>
+
+<div class="wrap">
+  <div class="mono" style="color:var(--tx2)">PA_2026 · витрина форм · выбор Александра</div>
+  <h1>Кнопки и карточки</h1>
+  <p class="lead">Варианты в нашем характере: срез 45°, перфорация, створки, шлюз, ступеньки, штриховка, отверстия. У каждого есть номер. Отметьте понравившиеся кнопкой «Беру», внизу соберётся список, его можно скопировать и прислать. Наведите курсор на образец: у многих есть движение.</p>
+
+  <section class="sec" aria-labelledby="h-k">
+    <div class="sec-h"><h2 id="h-k">Кнопки</h2><span class="mono" style="color:var(--tx2)">К1–К23</span></div>
+    <div class="grid">
+      <div class="item" data-id="К1"><div class="stage"><button class="btn cut k1">Записаться <span class="arr">→</span></button><button class="btn cut k1 ghost">Программа</button></div><div class="cap"><div><b>К1 · Срез угла</b><p>Базовая. Два противоположных угла срезаны на 10 px.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К2"><div class="stage"><button class="k2"><span class="l">Начать учиться</span><span class="r">→</span></button></div><div class="cap"><div><b>К2 · Сцепка</b><p>Подпись и ячейка стрелки стыкуются косым швом. Ячейка растёт на наведении.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К3"><div class="stage"><button class="k3"><span class="l">Билет на интенсив</span><span class="r">0 ₽</span></button></div><div class="cap"><div><b>К3 · Билет</b><p>Пробивки по шву и пунктир отрыва, справа корешок с ценой.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К4"><div class="stage"><button class="btn cut k4" data-45><span>Выбрать</span><span>курс →</span></button></div><div class="cap"><div><b>К4 · Створка</b><p>Двухцветная, шов под 45°. На наведении оранжевая створка заливает кнопку.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К5"><div class="stage"><button class="btn k5">Смотреть работы <i></i></button></div><div class="cap"><div><b>К5 · Капсула</b><p>Скругление 999 и штрихованный хвост, который вытягивается.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К6"><div class="stage"><button class="btn k6">Открыть миссию</button></div><div class="cap"><div><b>К6 · HUD-скобы</b><p>Без заливки, только уголки. На наведении скобы дорисовывают рамку.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К7"><div class="stage"><span class="k7wrap"><button class="btn k7" data-45 style="padding-right:62px">Задать вопрос</button><span class="ic">?</span></span></div><div class="cap"><div><b>К7 · Ступенька</b><p>Вырез снизу справа, в нём оранжевый значок. Как панели «Борта».</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К8"><div class="stage"><button class="btn k8"><span class="rv" style="left:14px"></span><span class="rv" style="right:14px"></span>Следующий модуль <span class="arr">↓</span></button></div><div class="cap"><div><b>К8 · Шлюз</b><p>Верх с плечами и выемкой, две заклёпки. Повторяет переход между блоками.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К10"><div class="stage"><button class="k10"><span class="o"></span><span>Смотреть<br>шоурил · 1:20</span></button></div><div class="cap"><div><b>К10 · Отверстие</b><p>Кнопка видео: круглое сквозное отверстие с треугольником, поворачивается.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К11"><div class="stage"><span style="display:inline-flex"><button class="k11">Начать</button><button class="k11 k11b">Дальше →</button></span></div><div class="cap"><div><b>К11 · Шевроны</b><p>Нос и хвост под 45°, кнопки сцепляются в цепочку шагов.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К12"><div class="stage"><button class="k12"><span class="s">№<br>001</span><span class="m">Забронировать место</span></button></div><div class="cap"><div><b>К12 · Корешок</b><p>Номер на оранжевом корешке, край кнопки пробит перфорацией.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К13"><div class="stage"><button class="btn cut k13">Подробнее о курсе</button></div><div class="cap"><div><b>К13 · Контур со срезом</b><p>Оранжевая обводка по форме среза, на наведении заливается.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К14"><div class="stage"><button class="btn cut k14"><span class="led"></span>Войти в эфир<span class="mono2">LIVE 19:00</span></button></div><div class="cap"><div><b>К14 · Лампа</b><p>Мигающий индикатор и моно-подпись, для эфиров и открытого набора.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К15"><div class="stage"><div class="k15" role="group"><button class="on">Помесячно</button><button>Целиком −15%</button></div></div><div class="cap"><div><b>К15 · Сегменты</b><p>Переключатель тарифа, активная часть отделена швом 45°.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К16"><div class="stage"><button class="k16" aria-pressed="true" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><span class="tr"></span>Напомнить о старте</button></div><div class="cap"><div><b>К16 · Тумблер</b><p>Прямоугольный, бегунок со срезанными углами. Нажмите.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К17"><div class="stage"><button class="k17" aria-label="Старт"><svg viewBox="0 0 120 120"><defs><path id="orb" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text font-family="Geist Mono,monospace" font-size="8.6" fill="#E6EAEC"><textPath href="#orb" textLength="312" lengthAdjust="spacing">СТАРТ · ПОТОК 12.01 · СТАРТ · ПОТОК 12.01 · </textPath></text></svg><span class="c">→</span></button></div><div class="cap"><div><b>К17 · Орбита</b><p>Круглая кнопка, вокруг вращается подпись. На наведении быстрее.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К18"><div class="stage"><button class="btn cut k18">Получить доступ <span class="bc"></span></button></div><div class="cap"><div><b>К18 · Штрихкод</b><p>Светлая кнопка-пропуск со штрихкодом справа.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К19"><div class="stage"><button class="btn cut k19"><b data-t="Смотреть программу">Смотреть программу</b></button></div><div class="cap"><div><b>К19 · Сдвиг слоя</b><p>На наведении оранжевая копия текста уходит на 3 px по диагонали 45°.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К20"><div class="stage"><span class="k20w"><button class="btn cut k1 k20">Оставить заявку</button></span></div><div class="cap"><div><b>К20 · Подложка</b><p>Под кнопкой штрихованная плита со сдвигом 6/6. При нажатии кнопка садится на неё.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+    <div class="grid wide">
+      <div class="item" data-id="К9"><div class="stage"><button class="btn cut k9"><span>Записаться на поток 12.01</span><span class="arr">→</span></button></div><div class="cap"><div><b>К9 · Мега-кнопка</b><p>На всю ширину блока, крупный текст. На наведении проезжает штриховка.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="СОСТ"><div class="stage"><div class="states">
+        <div><span class="mono" style="color:var(--tx2)">Обычная</span><span class="btn cut k1">Записаться</span></div>
+        <div><span class="mono" style="color:var(--tx2)">Наведение</span><span class="btn cut k1 st-hover">Записаться</span></div>
+        <div><span class="mono" style="color:var(--tx2)">Нажатие</span><span class="btn cut k1 st-press">Записаться</span></div>
+        <div><span class="mono" style="color:var(--tx2)">Отправка</span><span class="btn cut k1 st-load">Отправляем</span></div>
+        <div><span class="mono" style="color:var(--tx2)">Недоступна</span><span class="btn cut k1 st-dis">Мест нет</span></div>
+      </div></div><div class="cap"><div><b>Состояния</b><p>Для любой формы: светлее на наведении, темнее на нажатии, бегущая штриховка при отправке.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К21"><div class="stage"><div class="calw"><span class="vl"></span><button class="cal">Начать путь<span class="cur"></span></button><span class="calst">Калибровка<br><i>завершена</i></span></div></div><div class="cap"><div><b>К21 · Калибровка</b><p>Полупрозрачная плашка, тонкая рамка, две засечки по углам, пунктир через весь блок и статус рядом. На наведении засечки расходятся.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К22"><div class="stage"><div class="calw"><button class="cal hold" id="hold"><span class="fill"></span><span class="lbl">Удерживайте</span></button><span class="calst" id="holdst">Зажмите кнопку<br>1,4 секунды</span></div></div><div class="cap"><div><b>К22 · Удержание</b><p>Та же плашка, но срабатывает, если зажать: заполняется штриховкой 45°, потом становится оранжевой. Для входа в мини-игру или «старта миссии».</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="К23"><div class="stage"><div class="calw"><span class="vl"></span><button class="cal aim"><span class="t h1"></span><span class="t h2"></span><span class="t v1"></span><span class="t v2"></span>Выбрать курс</button></div></div><div class="cap"><div><b>К23 · Прицел</b><p>Тёмная плашка с перекрестием из четырёх рисок. На наведении риски прижимаются к рамке, как прицел наводится.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-e">
+    <div class="sec-h"><h2 id="h-e">Элементы кнопок</h2><span class="mono" style="color:var(--tx2)">Э1–Э10</span></div>
+    <div class="grid">
+      <div class="item" data-id="Э1"><div class="stage"><div class="cells"><span class="cell c1">→</span><span class="cell c2">↗</span><span class="cell c3">+</span><span class="cell c4">✳</span><span class="cell c5">↓</span></div></div><div class="cap"><div><b>Э1 · Ячейки-иконки</b><p>Срез, обратный срез, круг, ромб, контур. Стрелки набраны Geist Mono.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э2"><div class="stage"><span class="tag cut"><span class="dot blink"></span>Набор открыт</span><span class="tag cut o">Новое</span><span class="tag cut p">−20%</span></div><div class="cap"><div><b>Э2 · Ярлыки</b><p>Моно прописными со срезом угла. Мигающая точка для «идёт набор».</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э3"><div class="stage"><span class="btn cut k1">Мест осталось <span class="cnt">07</span></span></div><div class="cap"><div><b>Э3 · Счётчик</b><p>Чёрная ячейка с цифрой внутри кнопки.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э4"><div class="stage"><span class="key">ESC</span><span class="key">↵ ENTER</span><span class="key">⌘ K</span></div><div class="cap"><div><b>Э4 · Клавиши</b><p>Подсказки для меню и мини-игры, как кнопки пульта.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э5"><div class="stage" style="flex-direction:column"><div class="loader"><i></i></div><span class="mono" style="color:var(--tx2)">Загрузка · 62%</span></div><div class="cap"><div><b>Э5 · Полоса загрузки</b><p>Светящаяся штриховка вместо сплошной заливки.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э6"><div class="stage"><div class="steps"><span class="d">01 Заявка</span><span class="a">02 Тест</span><span>03 Старт</span></div></div><div class="cap"><div><b>Э6 · Шаги</b><p>Шевроны 45° для пути ученика или формы в несколько шагов.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э7"><div class="stage"><div class="stamp"><svg viewBox="0 0 120 120"><defs><path id="st" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><text font-family="Geist Mono,monospace" font-size="9" letter-spacing="1.6" fill="currentColor"><textPath href="#st">ПРОВЕРЕНО МЕНТОРОМ · PERASPERADASTRA ·</textPath></text></svg><b>A+</b></div></div><div class="cap"><div><b>Э7 · Печать</b><p>Круглый штамп для работ учеников, отзывов и сертификата.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э8"><div class="stage"><form class="fld" onsubmit="event.preventDefault()"><span class="lab" style="color:var(--tx2)">Ваш телеграм</span><div class="row2"><input placeholder="@username" aria-label="Телеграм"><button class="go" aria-label="Отправить">→</button></div></form></div><div class="cap"><div><b>Э8 · Поле с кнопкой</b><p>Своя форма прямо на странице: поле и кнопка в одном срезе.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э9"><div class="stage"><div class="chk"><label class="on"><i>✓</i>Хочу на поток 12.01</label><label><i></i>Нужна рассрочка</label><label class="dia on"><i></i>Ромб для выбора одного</label></div></div><div class="cap"><div><b>Э9 · Флажки</b><p>Квадрат со срезом для нескольких, ромб для одного варианта.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Э10"><div class="stage"><div class="ptag"><s>18 000 ₽</s><b>12 900 ₽</b><span class="lab">в месяц · 9 мес.</span></div></div><div class="cap"><div><b>Э10 · Ценник</b><p>Бирка с дыркой и двумя срезами 45° слева. Старая цена зачёркнута.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-v">
+    <div class="sec-h"><h2 id="h-v">Карточки · вертикальные</h2><span class="mono" style="color:var(--tx2)">Р1–Р3, Р13–Р15</span></div>
+    <div class="grid">
+      <div class="item" data-id="Р1"><div class="stage"><article class="c-v cut r1"><div class="top"><div style="display:flex;justify-content:space-between" class="lab"><span>Курс · 01</span><span style="color:var(--tx2)">9 мес.</span></div><h3 class="ttl">Диджитал-дизайнер</h3><div class="vis"><span class="hole"></span><span class="vn">01</span></div></div><div class="bot"><span class="lab" style="color:var(--tx2)">старт 12.01</span><b>69 000 ₽</b></div></article></div><div class="cap"><div><b>Р1 · Курс с отрывным низом</b><p>Срезы углов, сквозное отверстие в обложке, полукруглые пробивки и пунктир перед ценой.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р2"><div class="stage"><article class="c-v r2 noise"><div class="row lab"><span>Билет</span><span>№ 0412</span></div><h3 class="ttl">Интенсив «Старт»</h3><span class="big">(01)</span><div class="row lab" style="border-top:2px dotted rgba(17,17,16,.4);padding-top:12px"><span>Бесплатно</span><span>20.12</span></div></article></div><div class="cap"><div><b>Р2 · Билет на картоне</b><p>Перфорация по обоим бокам, отверстие для шнурка, номер в скобках.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р3"><div class="stage"><article class="c-v r3"><div class="side"><span>Mentor_01</span><span>★</span></div><div class="main"><div class="photo"></div><div class="info"><div class="lab" style="color:var(--tx2)">Арт-директор</div><h3 class="ttl" style="font-size:22px">Адиль</h3></div></div></article></div><div class="cap"><div><b>Р3 · Ментор</b><p>Фото в рамке со ступенькой, сбоку оранжевая планка с вертикальной подписью.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р13"><div class="stage"><article class="c-v r13"><span class="slot"></span><div class="row lab" style="display:flex;justify-content:space-between"><span>Пропуск</span><span>Студент</span></div><div class="ph"></div><div><h3 class="ttl" style="font-size:22px">Мария Ким</h3><span class="lab" style="color:#77746E">Поток 12 · Диджитал</span></div><div class="foot"><span class="lab">ID 0412-26</span><span class="bars"></span></div></article></div><div class="cap"><div><b>Р13 · Пропуск</b><p>Бейдж с прорезью для ленты, фото со срезом, штрихкод. Для учеников и выпускников.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р14"><div class="stage"><article class="c-v r14"><div class="fr">Кадр 01 · Брендинг</div><div class="fr">Кадр 02 · Сайт</div><div class="fr">Кадр 03 · Моушн</div></article></div><div class="cap"><div><b>Р14 · Плёнка</b><p>Работы ученика кадрами на плёнке с перфорацией по бокам.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р15"><div class="stage"><article class="c-v r15"><span class="tab">Файл 04 · Программа</span><div class="body"><h3 class="ttl">Что внутри курса</h3><ul><li><span>Модулей</span><b>12</b></li><li><span>Проектов в портфолио</span><b>6</b></li><li><span>Созвонов с ментором</span><b>18</b></li></ul><span class="lab">Открыть ↓</span></div></article></div><div class="cap"><div><b>Р15 · Папка</b><p>Картонная папка с вкладкой 45° сверху, внутри список, как в деле.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-h">
+    <div class="sec-h"><h2 id="h-h">Карточки · горизонтальные и широкие</h2><span class="mono" style="color:var(--tx2)">Р4–Р6, Р9, Р10, Р16–Р18</span></div>
+    <div class="grid wide">
+      <div class="item" data-id="Р4"><div class="stage"><article class="c-h r4 noise"><div class="a"><div class="lab">Мастер-класс · онлайн</div><h3 class="ttl">Типографика для интерфейсов</h3><div class="lab" style="opacity:.6">Вт 19:00 · 2 часа</div></div><div class="b"><span class="lab">Вход</span><span class="big" style="font-size:40px">0 ₽</span><span class="bars"></span></div></article></div><div class="cap"><div><b>Р4 · Горизонтальный билет</b><p>Корешок отделён пунктиром и двумя полукруглыми вырезами, внизу штрихкод.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р5"><div class="stage"><div class="r5wrap"><article class="r5"><q>Через полгода у меня было портфолио и первые заказы</q><div class="lab" style="color:var(--tx2)">Мария · выпуск 2025 · теперь продуктовый дизайнер</div></article><span class="av photo"></span></div></div><div class="cap"><div><b>Р5 · Отзыв со ступенькой</b><p>Угол карточки вырезан ступенькой, в вырезе круглый аватар.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р6"><div class="stage"><div class="r6"><div class="x1"><span class="lab">01 · Диджитал</span><b style="font-size:20px">Дизайнер</b></div><div class="x2"><span class="lab" style="color:var(--tx2)">02 · Моушн</span><b style="font-size:20px">Аниматор</b></div><div class="x3"><span class="lab">03 · AI</span><b style="font-size:20px">Нейро-дизайн</b></div></div></div><div class="cap"><div><b>Р6 · Сцепленные плашки</b><p>Три курса стыкуются косыми швами, активная плашка расширяется.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р9"><div class="stage"><article class="r9 cut" style="width:100%"><div class="a"><span class="lab">Бесплатно</span><h3 class="ttl">Стартовая станция</h3></div><div class="b"><span class="lab" style="color:var(--tx2)">7 уроков · сертификат</span><span class="btn cut k1 ghost" style="align-self:flex-start">Начать →</span></div></article></div><div class="cap"><div><b>Р9 · Баннер-створка</b><p>Шов как у перехода: две половины со скосами 45°. Шов сдвигается на наведении.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р10"><div class="stage"><article class="r10" style="width:100%"><span class="rv hole" style="left:18px"></span><span class="rv hole" style="right:18px"></span><div class="lab" style="color:var(--tx2)">Модуль 03 из 12</div><h3 class="ttl">Сетки и композиция</h3><div class="loader" style="width:100%"><i style="width:25%"></i></div></article></div><div class="cap"><div><b>Р10 · Шлюз</b><p>Верх с плечами и выемкой, две заклёпки. Для модулей программы.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р16"><div class="stage"><article class="r16" style="width:100%"><div class="a"><span class="lab">Посадочный талон · PA_2026</span><div class="route"><span>НОЛЬ</span><i></i><span>PRO</span></div><div class="meta"><div><span>Рейс</span><b>ДД-12</b></div><div><span>Вылет</span><b>12.01</b></div><div><span>В пути</span><b>9 мес.</b></div><div><span>Место</span><b>07 из 30</b></div></div></div><div class="b"><span class="lab">Гейт · онлайн</span><span class="qr"></span><span class="lab">На борт →</span></div></article></div><div class="cap"><div><b>Р16 · Посадочный талон</b><p>Курс как рейс: откуда и куда, вылет, место. Корешок отделён перфорацией с вырезами.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р17"><div class="stage"><div class="r17"><span class="lab" style="color:var(--tx2)">Маршрут · 9 месяцев</span><div class="tl"><div class="a"><span>Мес. 1–2</span><b>Основы</b></div><div><span>Мес. 3–4</span><b>Интерфейсы</b></div><div><span>Мес. 5–7</span><b>Проекты</b></div><div><span>Мес. 8–9</span><b>Диплом</b></div></div></div></div><div class="cap"><div><b>Р17 · Маршрут</b><p>Программа шевронами: текущий этап оранжевый.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р18"><div class="stage"><article class="r18 noise"><span class="holes"></span><div><span class="lab">Набор на поток · 12.01</span><h3 class="ttl" style="margin-top:6px">Осталось мест</h3></div><span class="n">07</span></article></div><div class="cap"><div><b>Р18 · Перфолента</b><p>Зубчатый верх как у ленты, ряд пробивок и крупная цифра.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-s">
+    <div class="sec-h"><h2 id="h-s">Карточки · квадратные и малые</h2><span class="mono" style="color:var(--tx2)">Р7, Р8, Р11, Р12, Р19–Р22</span></div>
+    <div class="grid">
+      <div class="item" data-id="Р7"><div class="stage"><article class="c-sq r7 cut"><span class="hc hatch"></span><span class="lab" style="color:var(--tx2)">Выпускники</span><span class="big">1500+</span><span style="color:var(--tx2);font-size:14px">в 25 странах</span></article></div><div class="cap"><div><b>Р7 · Цифра</b><p>Квадрат со срезами, штрихованный уголок, крупная цифра.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р8"><div class="stage"><article class="c-sq r8 noise"><div style="display:flex;justify-content:space-between" class="lab"><span>Перфокарта</span><span>PA_2016</span></div><div class="pc" id="pc"></div><div class="lab">10 лет · 1500 выпускников</div></article></div><div class="cap"><div><b>Р8 · Перфокарта</b><p>Пробитые ячейки складываются в рисунок, например «PA». Для блока истории школы.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р11"><div class="stage"><article class="r11"><span class="ear">Лид-магнит</span><div class="body"><h3 class="ttl" style="font-size:22px">Гайд по портфолио</h3><span style="color:var(--tx2);font-size:14px">PDF, 24 страницы</span><span class="btn cut k1" style="align-self:flex-start;padding:12px 16px;font-size:14px">Скачать ↓</span></div></article></div><div class="cap"><div><b>Р11 · Модуль с ярлыком</b><p>Язычок-ярлык над карточкой, как у папки. Для материалов и подборок.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р12"><div class="stage"><article class="r12"><span class="call">Новое<br>в 2026</span><div class="cb cut"><span class="lab" style="color:var(--tx2)">Курс · 04</span><h3 class="ttl" style="font-size:22px">AI-дизайнер</h3><span style="color:var(--tx2);font-size:14px">Нейросети в работе дизайнера</span></div></article></div><div class="cap"><div><b>Р12 · С выноской</b><p>Тонкая линия с кружком выносит подпись за пределы карточки.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р19"><div class="stage"><article class="c-sq r19"><div class="q1"><span class="lab">Курсов</span><b>4</b></div><div class="q2"><span class="lab" style="color:var(--tx2)">Менторов</span><b>32</b></div><div class="q3"><span class="lab">Лет</span><b>10</b></div><div class="q4"><span class="lab" style="color:var(--tx2)">Стран</span><b>25</b></div></article></div><div class="cap"><div><b>Р19 · Модуль 2×2</b><p>Четыре плитки, у каждой срезан внешний угол, вместе дают восьмиугольник.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р20"><div class="stage"><article class="c-sq r20"><div class="die"><span class="lab" style="color:var(--or)">Модуль AI-01</span><h3 class="ttl" style="font-size:24px">Нейросети<br>в работе</h3><span class="lab" style="color:var(--tx2)">8 уроков</span></div></article></div><div class="cap"><div><b>Р20 · Чип</b><p>Карточка-микросхема с контактами по бокам. Для курса про AI.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р21"><div class="stage"><article class="c-sq r21"><span class="lab">Бесплатно</span><b>Гайд по цвету</b><span style="font-size:14px">Потяните уголок ↘</span></article></div><div class="cap"><div><b>Р21 · Загнутый угол</b><p>Угол загнут ровно по 45°, на наведении загибается сильнее.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Р22"><div class="stage"><article class="c-sq r22"><div class="top lab"><span>Иллюминатор</span><span style="color:var(--tx2)">03</span></div><span class="port"></span><div class="bot lab"><span>Mission to AI</span><span style="color:var(--or)">→</span></div></article></div><div class="cap"><div><b>Р22 · Иллюминатор</b><p>Круглое окно с заклёпками, внутри планета. Обложка курса или раздела.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+  <section class="sec pfold" aria-labelledby="h-p">
+    <div class="sec-h"><h2 id="h-p">Папки и вырезы</h2><span class="mono" style="color:var(--tx2)">П1–П14 · стекло, вкладка, наклон, метки в вырезах</span></div>
+    <div class="grid">
+      <div class="item" data-id="П1"><div class="stage"><div class="poster"><span class="ph" style="left:16px;top:16px">Курс · 01</span><span class="ph" style="right:16px;top:16px">+ 6 проектов</span><article class="fold"><span class="who"><b>Адиль</b></span><p>новый<br>уровень<br><span>визуального<br>мышления</span></p><span class="num">+100</span><span class="dots"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></article></div></div><div class="cap"><div><b>П1 · Стеклянная папка</b><p>Вкладка сверху справа и снизу слева, наклон 45°. Зерно, тонкая светлая кромка, светящаяся цифра, точки-прогресс во вкладке.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П2"><div class="stage"><div class="poster blue"><span class="ph" style="left:16px;top:16px">Интенсив</span><span class="ph" style="right:16px;top:16px">3 дня</span><article class="fold paper"><span class="who">старт <b>12.01</b></span><p>первый<br>проект<br><span>в портфолио<br>за неделю</span></p><span class="num">+1</span><span class="dots"><i></i><i></i><i></i><i></i><i class="off"></i></span></article></div></div><div class="cap"><div><b>П2 · Бумажная папка</b><p>Та же форма на картоне с зерном, цифра светится синим. Пара для светлых секций.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П3"><div class="stage"><div class="poster" style="background:#07090A"><span class="halft" style="top:12%"></span><span class="halft" style="top:62%"></span><article class="rev"><div class="sc">5.0 <i>★★★★★</i></div><q>Пришла без опыта, через девять месяцев собрала портфолио из шести проектов и получила первый заказ ещё до диплома.</q><div class="au"><span></span><div>Мария Ким<small>Диджитал-дизайнер · 2025</small></div></div></article></div></div><div class="cap"><div><b>П3 · Отзыв со срезом</b><p>Стекло с оранжевым градиентом, срезан один угол. Сзади диагональные полосы полутона под 45°.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П4"><div class="stage"><div class="poster" style="background:radial-gradient(120% 90% at 0 0,#FF2A00 0,#6A0E00 30%,#07090A 60%)"><article class="memo"><div class="win"><span class="sil"></span><span class="tt">Мастер-класс<br>по портфолио</span><div class="fl"><b>Ментор Адиль</b><span>Арт-директор</span><div class="bt"><span><strong>09</strong><small>дек</small></span><span style="font-weight:600">19:00 онлайн</span></div></div></div></article></div></div><div class="cap"><div><b>П4 · Фото и папка</b><p>Сверху фото, поверх выезжает тёмная папка с вкладкой 45°. На наведении папка опускается и открывает фото.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П5"><div class="stage"><div class="poster" style="background:radial-gradient(120% 90% at 100% 100%,#FF2A00 0,#6A0E00 30%,#07090A 60%)"><div class="fan"><span class="c c1"><span class="sil b"></span></span><span class="c c3"><span class="sil c"></span></span><span class="c c2"><span class="sil"></span></span><div class="fl"><b>Менторы курса</b><span>12 практиков</span><div class="bt"><span><strong>12</strong><small>чел.</small></span><span style="font-weight:600">Все →</span></div></div></div></div></div><div class="cap"><div><b>П5 · Веер с наклоном</b><p>За папкой веером три фото под наклоном, низ папки скошен под 45° с двух сторон. На наведении веер раскрывается.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+    <div class="grid wide">
+      <div class="item" data-id="П6" style="grid-column:1/-1"><div class="stage" style="flex-direction:column;align-items:stretch"><div class="projs">
+        <a class="cutp" href="#" onclick="return false"><div class="img"><span class="art a1"></span></div><span class="cl1">← Все работы</span><span class="cl2"><span class="m">07</span>Айдентика «Север»</span></a>
+        <a class="cutp" href="#" onclick="return false"><div class="img"><span class="art a2"></span></div><span class="cl1"><span class="m">Курс</span>Диджитал</span><span class="cl2"><span class="m">12</span>Брендинг школы</span></a>
+        <a class="cutp" href="#" onclick="return false"><div class="img"><span class="art a3"></span></div><span class="cl1"><span class="m">Курс</span>AI</span><span class="cl2"><span class="m">03</span>Сайт Mission to AI</span></a>
+      </div></div><div class="cap"><div><b>П6 · Проекты с вырезами</b><p>Работы учеников: у картинки вырезаны два угла ступенькой 45°, в вырезах живут подписи (сверху раздел или «назад», снизу номер и название). На наведении картинка чуть приближается.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П7"><div class="stage"><a class="cutp wide" href="#" onclick="return false"><div class="img"><span class="art a2"></span></div><span class="cl1"><span class="m">Проект недели</span>Мария Ким</span><span class="cl2"><span class="m">Смотреть</span>Брендинг школы →</span></a></div><div class="cap"><div><b>П7 · Большой проект</b><p>Широкая обложка одного проекта с теми же вырезами. Для «проекта недели» или кейса на главной.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П8"><div class="stage"><a class="cutp wide" href="#" onclick="return false"><div class="img"><span class="art a4"></span></div><span class="cl1">← На главную</span><span class="cl2"><span class="m">404</span>Страница улетела</span></a></div><div class="cap"><div><b>П8 · Страница 404</b><p>Тот же приём для ошибки: светлое фото с тенью, «на главную» в верхнем вырезе, код ошибки в нижнем.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П9" style="grid-column:1/-1"><div class="stage" style="flex-direction:column;align-items:stretch"><div class="rgrid">
+        <a class="rp" href="#" onclick="return false"><span class="art a1"></span><span class="tb tl"><span class="ar" style="transform:none">←</span>Все работы</span><span class="tb br"><span class="m">07</span>Айдентика «Север»</span></a>
+        <a class="rp" href="#" onclick="return false"><span class="art a2"></span><span class="tb tl"><span class="m">Курс</span>Диджитал</span><span class="tb br"><span class="m">12</span>Брендинг школы</span></a>
+        <a class="rp" href="#" onclick="return false"><span class="art a3"></span><span class="tb tl"><span class="m">Курс</span>AI</span><span class="tb br"><span class="m">03</span>Сайт Mission to AI</span></a>
+      </div></div><div class="cap"><div><b>П9 · Проекты со скруглением</b><p>Как в рефе: углы картинки скруглены, в вырезах подписи, переходы вырезов тоже скруглены. Вырез залит цветом фона, поэтому работает на любой картинке и на любой ширине.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П10"><div class="stage"><a class="rp wide" href="#" onclick="return false"><span class="art a2"></span><span class="tb tl"><span class="m">Проект недели</span>Мария Ким</span><span class="tb br">Смотреть кейс <span class="ar">→</span></span></a></div><div class="cap"><div><b>П10 · Большой проект со скруглением</b><p>Широкая обложка с теми же вырезами, стрелка уезжает на наведении.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П11" style="background:#F2F1EE"><div class="stage"><a class="rp wide light" href="#" onclick="return false"><span class="art a4"></span><span class="tb tl">← На главную</span><span class="tb br"><span class="m">404</span>Страница улетела</span></a></div><div class="cap"><div><b style="color:#C4500F">П11 · 404 на светлом</b><p style="color:#6E6C68">Тот же приём в светлой секции, ближе всего к рефу.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П12" style="grid-column:1/-1"><div class="stage" style="flex-direction:column;align-items:stretch"><div class="sgrid">
+        <a class="sp" href="#" onclick="return false"><div class="ph"><span class="art a5"></span></div><span class="t t1"><span class="m">Студент</span>Мария Ким</span><span class="t t2">Айдентика «Север» <span class="ar">→</span></span></a>
+        <a class="sp" href="#" onclick="return false"><div class="ph"><span class="art a2"></span></div><span class="t t1"><span class="m">Диджитал</span>Олег Ли</span><span class="t t2">Брендинг школы <span class="ar">→</span></span></a>
+        <a class="sp dark" href="#" onclick="return false"><div class="ph"><span class="art a3"></span></div><span class="t t1"><span class="m">AI</span>Аня Соколова</span><span class="t t2">Сайт Mission to AI <span class="ar">→</span></span></a>
+      </div></div><div class="cap"><div><b>П12 · Проект студента</b><p>Как в рефе: фото в светлой рамке, подписи лежат на рамке и вдаются в фото. Ступенька под 45°, все углы и стыки скруглены. Ширина выреза подстраивается под длину подписи. Третья карточка в тёмной рамке.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П13"><div class="stage"><a class="sp wide" href="#" onclick="return false"><div class="ph"><span class="art a5"></span></div><span class="t t1"><span class="m">Проект недели</span>Мария Ким</span><span class="t t2"><span class="m">Диджитал · 2026</span>Айдентика «Север» <span class="ar">→</span></span></a></div><div class="cap"><div><b>П13 · Большой проект студента</b><p>Широкая обложка кейса в той же рамке.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="П14"><div class="stage"><a class="sp wide" href="#" onclick="return false"><div class="ph"><span class="art a4"></span></div><span class="t t1">← На главную</span><span class="t t2">404 · Страница улетела</span></a></div><div class="cap"><div><b>П14 · 404 в рамке</b><p>Реф почти дословно, но со ступенькой 45°.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+  <section class="lhud" aria-labelledby="h-l">
+    <div class="sec-h"><h2 id="h-l">Светлый HUD</h2><span class="mono" style="color:#677283">Ф1–Ф10 · реф: бледный экран в тёмной раме</span></div>
+    <div class="pal" style="margin-top:22px"><div><span style="background:#EEF1F6"></span>Фон #EEF1F6</div><div><span style="background:#F7F9FC"></span>Панель #F7F9FC</div><div><span style="background:#E1E6EE"></span>Панель-2 #E1E6EE</div><div><span style="background:rgba(118,132,152,.17)"></span>Тень-форма 17%</div><div><span style="background:#C3CBD6"></span>Линия #C3CBD6</div><div><span style="background:#677283"></span>Текст-2 #677283</div><div><span style="background:#1C2430"></span>Рама #1C2430</div></div>
+    <div class="grid wide" style="margin-top:22px">
+      <div class="item" data-id="Ф1" style="grid-column:1/-1"><div class="stage"><div class="L1"><span class="lsl" style="left:-2px;top:22%"></span><span class="lsl" style="right:-2px;top:52%"></span><span class="lsl" style="left:46px;top:-4px;width:40px;height:14px"></span><div class="scr">
+        <span class="lsh" style="left:3%;top:6%;width:26%;height:30%;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)"></span>
+        <span class="lsh" style="right:3%;top:4%;width:52%;height:24%;clip-path:polygon(0 0,100% 0,100% 100%,calc(30% + 40px) 100%,30% calc(100% - 40px))"></span>
+        <span class="lsh" style="right:4%;bottom:5%;width:56%;height:54%;clip-path:polygon(40% 0,100% 0,100% 100%,0 100%,0 calc(100% - 20px))"></span>
+        <span class="lsh" style="left:4%;bottom:7%;width:22%;height:30%;clip-path:polygon(0 0,30% 0,100% 70%,100% 100%,0 100%)"></span>
+        <span class="lhs" style="left:26%;top:7%;width:30%"></span>
+        <span class="in"></span>
+        <span class="lbr tl" style="left:6%;top:9%"></span><span class="lbr tr" style="right:6%;top:9%"></span><span class="lbr bl" style="left:6%;bottom:9%"></span><span class="lbr br" style="right:6%;bottom:9%"></span>
+        <span class="lpl" style="left:40%;top:6%">+</span><span class="lpl" style="left:9%;bottom:24%">+</span><span class="lpl" style="left:50%;bottom:6%">+</span>
+        <span class="ldots" style="left:4%;bottom:3%"></span>
+        <div class="tx"><span class="lm">Миссия 01 · набор открыт</span><h3>Первый проект за 6 недель</h3><span><button class="lbtn">Записаться <span>→</span></button></span></div>
+      </div></div></div><div class="cap"><div><b>Ф1 · Экран</b><p>Главный блок или первый экран: тёмная рама с косыми насечками, внутри бледный экран, полупрозрачные формы со срезами 45°, угловые скобы, плюсы, штриховка и точки.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф2"><div class="stage"><article class="L2"><span class="lm">Курс · 02</span><div class="vis"><span class="lsh"></span><span class="lbr tl"></span><span class="num">02</span></div><div><h3>Моушн-дизайнер</h3><span class="lm" style="display:block;margin-top:10px">7 мес. · старт 12.01</span></div></article></div><div class="cap"><div><b>Ф2 · Курс</b><p>Светлая карточка с двумя срезами, тонкая линия повторяет срез, внутри обложка со скобами.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф3"><div class="stage"><div class="L3"><span class="w"><span class="lsl k" style="position:static;width:22px;height:22px"></span><button class="lbtn">Начать миссию →</button></span><button class="lbtn ol">Программа</button><button class="lbtn gh">Следующий шаг</button></div></div><div class="cap"><div><b>Ф3 · Кнопки</b><p>Тёмная со штрихами рядом, контурная и полупрозрачная с носом 45°.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф4"><div class="stage"><article class="L4"><span class="lsh a"></span><span class="lsh b"></span><span class="lm" style="position:relative">Выпускников</span><b>1500</b><span class="lm" style="position:relative">в 25 странах</span></article></div><div class="cap"><div><b>Ф4 · Цифра</b><p>Квадрат с одним срезом, сзади две полупрозрачные формы.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф5"><div class="stage"><article class="L5"><span class="tab">Отзыв · 014</span><div class="body"><span class="av"></span><div style="display:grid;gap:12px"><q>Через полгода у меня было портфолио и первые заказы</q><span class="lm">Мария · выпуск 2025</span></div><span class="lbr br"></span></div></article></div><div class="cap"><div><b>Ф5 · Отзыв с язычком</b><p>Тёмный язычок со срезом сверху, тёмная кромка по верху карточки, аватар восьмиугольником.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф6"><div class="stage"><form class="L6" onsubmit="event.preventDefault()"><span class="lbr tl"></span><span class="lm">Заявка · 2 поля</span><label class="f"><span class="lm">Имя</span><input placeholder="Как к вам обращаться"></label><label class="f"><span class="lm">Телеграм</span><input placeholder="@username"></label><button class="lbtn">Отправить <span>→</span></button></form></div><div class="cap"><div><b>Ф6 · Форма</b><p>Своя форма на странице: поля со срезом, кнопка на всю ширину.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф7"><div class="stage" style="flex-direction:column;gap:20px"><div class="L7" role="tablist"><button class="on">Программа</button><button>Менторы</button><button>Цены</button></div><div class="L11"><div class="bus"><span class="lm">Раздел 03</span><span class="blk"></span><span class="blk2"></span></div></div></div><div class="cap"><div><b>Ф7 · Вкладки и шина</b><p>Переключатель разделов и разделитель блоков: линия с тёмными параллелограммами 45°.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф8"><div class="stage"><div class="L8"><div class="row"><span class="lm">Прогресс курса</span><span class="lm" style="color:#1C2430">62%</span></div><div class="bar"><i></i></div><div class="ticks"></div><div class="row"><span class="lm">Мод. 1</span><span class="lm">Мод. 12</span></div></div></div><div class="cap"><div><b>Ф8 · Прогресс</b><p>Полоса со срезами, тёмная штриховка, шкала делений под ней.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф9"><div class="stage"><div class="L9"><span class="lbr tl"></span><span class="lbr tr"></span><span class="lbr bl"></span><span class="lbr br"></span><div class="media"><span class="play">▶</span></div><span class="rec lm">Rec · шоурил</span></div></div><div class="cap"><div><b>Ф9 · Медиа</b><p>Рамка для видео и работ: скобы снаружи, срезы 45° у кадра, ромб вместо круглой кнопки.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="Ф10"><div class="stage"><div class="L10"><span class="ic">!</span><span class="lm">Система · 16:32</span><span>Осталось 7 мест на поток 12.01</span><span class="lsl"></span></div></div><div class="cap"><div><b>Ф10 · Уведомление</b><p>Тёмная плашка в светлом блоке: срезы, ромб-значок, штрихи в углу.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+  <section class="ipan" aria-labelledby="h-i">
+    <div class="sec-h"><h2 id="h-i">Приборная панель</h2><span class="mono" style="color:#0F1316">И1–И8 · реф: сталь, чёрные панели, подсветка</span></div>
+    <div class="pal" style="margin-top:22px"><div><span style="background:#7AA3C2"></span>Сталь светл. #7AA3C2</div><div><span style="background:#5F8DB0"></span>Сталь #5F8DB0</div><div><span style="background:#3F6788"></span>Сталь тёмн. #3F6788</div><div><span style="background:#171C21"></span>Панель #171C21</div><div><span style="background:#0F1316"></span>Слот #0F1316</div><div><span style="background:#5C7D96"></span>Дорожка #5C7D96</div><div><span style="background:#9AD6FF;box-shadow:0 0 12px #9AD6FF"></span>Свет #9AD6FF</div></div>
+    <div class="grid wide" style="margin-top:22px">
+      <div class="item" data-id="И1" style="grid-column:1/-1"><div class="stage"><div class="I1">
+        <div class="pn"></div><span class="glow"></span>
+        <svg class="tr" aria-hidden="true"><g fill="none" stroke="#5C7D96" stroke-width="1.2"><path d="M30,520 L130,420 L330,420 L400,350 L400,170"/><path d="M820,190 L820,430 L860,470 L860,560"/><path d="M560,640 L660,540 L1200,540"/></g></svg>
+        <span class="iscrew" style="left:3%;top:calc(16% + 160px)"></span><span class="iscrew" style="left:42%;top:calc(16% + 160px)"></span><span class="iscrew" style="right:6%;bottom:calc(14% + 120px)"></span>
+        <span class="isq" style="left:3%;top:calc(16% + 14px)"></span><span class="isq o" style="left:calc(3% + 14px);top:calc(16% + 14px)"></span><span class="isq" style="right:4%;top:calc(16% + 40px)"></span><span class="isq o" style="right:calc(4% + 14px);top:calc(16% + 40px)"></span>
+        <div class="tx"><span class="im">Модуль AI-01 · онлайн</span><h3>Нейросети в работе дизайнера</h3></div>
+        <span class="grill"></span>
+        <div class="islot"><button class="iknob on" aria-label="Режим 1"></button><button class="iknob" aria-label="Режим 2"></button><span class="im" style="padding-right:14px">Формат · онлайн</span></div>
+        <div class="ledrail"><span class="iled"></span><span class="iled"></span><span class="iled"></span></div>
+        <span class="ruler"></span>
+        <button class="ibtn"><span class="iled"></span>Подключиться к курсу</button>
+        <span class="lowpill"></span>
+      </div></div><div class="cap"><div><b>И1 · Приборный блок</b><p>Первый экран или блок курса: стальной фон, чёрная панель входит в него ступенями 45°, под стальным выступом светится полоса. Дорожки с изгибами 45°, винты, слот с ручками, светодиоды, шкала.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И2"><div class="stage" style="flex-direction:column;gap:18px"><button class="ibtn"><span class="iled"></span>Записаться на поток</button><button class="isteel"><span class="sq"></span>Открыть программу →</button></div><div class="cap"><div><b>И2 · Кнопки</b><p>Вдавленная капсула со светодиодом (на наведении загорается кромка) и стальная со срезом 45°, под ней вспыхивает полоса света.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И3"><div class="stage"><div class="I7"><div class="islot"><button class="iknob on" aria-label="Онлайн" onclick="this.parentNode.querySelectorAll('.iknob').forEach(k=>k.classList.toggle('on',k===this))"></button><button class="iknob" aria-label="С ментором" onclick="this.parentNode.querySelectorAll('.iknob').forEach(k=>k.classList.toggle('on',k===this))"></button><button class="iknob" aria-label="Команда" onclick="this.parentNode.querySelectorAll('.iknob').forEach(k=>k.classList.toggle('on',k===this))"></button></div><span class="im">Тариф: самостоятельно · ментор · команда</span></div></div><div class="cap"><div><b>И3 · Ручки-выбор</b><p>Выбор тарифа ручками в вдавленном слоте. Активная ручка светится, на наведении поворачивается. Нажмите.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И4"><div class="stage"><article class="I5"><svg aria-hidden="true"><path d="M300,70 L300,190 L260,230 L260,330" fill="none" stroke="#5C7D96" stroke-width="1.2"/></svg><span class="iscrew" style="right:16px;bottom:16px"></span><span class="px">PA</span><span class="im">Курс 03</span><h3>Диджитал-<br>дизайнер</h3><span class="im">9 мес. · 12 модулей</span><span class="grill"></span></article></div><div class="cap"><div><b>И4 · Модуль</b><p>Тёмная панель с большим срезом, дорожка с изгибом 45°, пиксельный значок, решётка и винт.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И5"><div class="stage"><article class="I6"><span class="im" style="color:#0F1316">Стальная карта</span><div class="ins"><span class="im">Выпускников</span><b>1500</b><span class="im">в 25 странах</span></div></article></div><div class="cap"><div><b>И5 · Сталь со вставкой</b><p>Стальная карточка, в неё вставлена чёрная панель со ступенью 45° и полосой света.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И6"><div class="stage"><article class="I8"><span class="sc"></span><span class="ptr"></span><span class="im">Мест на поток</span><b>07</b><span class="im">из 30 · 12.01</span></article></div><div class="cap"><div><b>И6 · Шкала</b><p>Счётчик с прибором: светящаяся стрелка плавает по шкале.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И7"><div class="stage"><form class="I9" onsubmit="event.preventDefault()"><span class="im">Ваш телеграм</span><div class="islot"><input placeholder="@username" aria-label="Телеграм"><button class="go" aria-label="Отправить">→</button></div></form></div><div class="cap"><div><b>И7 · Поле-слот</b><p>Своя форма: поле в вдавленной капсуле, светящаяся круглая кнопка.</p></div><button class="pick">Беру</button></div></div>
+      <div class="item" data-id="И8"><div class="stage"><div class="I10"><span class="isq" style="left:5%"></span><span class="isq o" style="left:calc(5% + 14px)"></span><span class="im" style="position:absolute;left:5%;top:20px;color:#0F1316">Переход между блоками</span></div></div><div class="cap"><div><b>И8 · Стык блоков</b><p>Стальная секция переходит в чёрную ступенью 45°, по краю ступени светится полоса.</p></div><button class="pick">Беру</button></div></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="tray" role="region" aria-label="Выбранные варианты"><div class="in"><span class="ids" id="ids"><em>Пока ничего не выбрано. Нажмите «Беру» на образцах.</em></span><button class="btn cut k1" id="copy" style="padding:12px 16px;font-size:14px">Скопировать список</button></div></div>
+
+<script>
+// перфокарта: пробитые ячейки рисуют «PA» на сетке 12×6
+(function(){const pc=document.getElementById('pc');const m=['111001110000','101001010000','111001110000','100001010000','100001010000','000000000000'];
+const shift=[0,0,0,0,0,0];let h='';for(let r=0;r<6;r++)for(let c=0;c<12;c++){const on=m[r][(c+10)%12]==='1';h+='<i class="'+(on?'on':'')+'"></i>'}pc.innerHTML=h})();
+// выбор
+(function(){const K='pa-vitrina-pick';let sel=[];try{sel=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const items=[...document.querySelectorAll('.item')],ids=document.getElementById('ids');
+function render(){items.forEach(it=>{const on=sel.includes(it.dataset.id);it.classList.toggle('on',on);it.querySelector('.pick').textContent=on?'Беру ✓':'Беру';it.querySelector('.pick').setAttribute('aria-pressed',on)});
+ids.innerHTML=sel.length?'Выбрано: '+sel.join(', '):'<em>Пока ничего не выбрано. Нажмите «Беру» на образцах.</em>';try{localStorage.setItem(K,JSON.stringify(sel))}catch(e){}}
+items.forEach(it=>it.querySelector('.pick').addEventListener('click',()=>{const id=it.dataset.id;sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];render()}));
+document.getElementById('copy').addEventListener('click',e=>{const t='Витрина: '+(sel.join(', ')||'ничего');const b=e.currentTarget;navigator.clipboard.writeText(t).then(()=>{b.textContent='Скопировано';setTimeout(()=>b.textContent='Скопировать список',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(ids);const s=getSelection();s.removeAllRanges();s.addRange(r)})});
+render()})();
+</script>
+
+<script>(function(){const set=e=>e.style.setProperty('--h',e.offsetHeight+'px');const els=document.querySelectorAll('[data-45]');els.forEach(set);if('ResizeObserver'in window){const ro=new ResizeObserver(en=>en.forEach(x=>set(x.target)));els.forEach(e=>ro.observe(e))}})();</script>
+<script>(function(){const b=document.getElementById('hold'),st=document.getElementById('holdst'),l=b.querySelector('.lbl');let t;
+const start=e=>{e.preventDefault();if(b.classList.contains('done')){b.classList.remove('done','ing');l.textContent='Удерживайте';st.innerHTML='Зажмите кнопку<br>1,4 секунды';return}b.classList.add('ing');st.textContent='Калибровка…';t=setTimeout(()=>{b.classList.add('done');l.textContent='Миссия начата';st.innerHTML='Готово · <i style="font-style:normal;color:#3BE37A">OK</i>'},1400)};
+const stop=()=>{if(b.classList.contains('done'))return;clearTimeout(t);b.classList.remove('ing');st.innerHTML='Зажмите кнопку<br>1,4 секунды'};
+b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});b.addEventListener('keyup',stop)})();</script>
+<script>
+// П12–П14: путь фото со ступеньками 45° и скруглёнными стыками, ширина выреза = длина подписи
+(function(){
+function rounded(pts,r){let d='';const n=pts.length;
+ for(let i=0;i<n;i++){const p=pts[i],a=pts[(i-1+n)%n],b=pts[(i+1)%n];
+  const la=Math.hypot(p[0]-a[0],p[1]-a[1]),lb=Math.hypot(b[0]-p[0],b[1]-p[1]);const rr=Math.min(r,la/2,lb/2);
+  const s=[p[0]+(a[0]-p[0])*rr/la,p[1]+(a[1]-p[1])*rr/la],e=[p[0]+(b[0]-p[0])*rr/lb,p[1]+(b[1]-p[1])*rr/lb];
+  d+=(i?'L':'M')+s[0].toFixed(1)+','+s[1].toFixed(1)+'Q'+p[0]+','+p[1]+' '+e[0].toFixed(1)+','+e[1].toFixed(1)}
+ return d+'Z'}
+function fit(c){const ph=c.querySelector('.ph'),t1=c.querySelector('.t1'),t2=c.querySelector('.t2');const w=ph.clientWidth,h=ph.clientHeight;if(!w)return;
+ const H=t1.offsetHeight-8+2; // высота выреза: подпись минус рамка
+ const W1=t1.offsetLeft+t1.offsetWidth+6-8, W2=(c.clientWidth-t2.offsetLeft)+6-8;
+ const pts=[[0,H],[W1,H],[W1+H,0],[w,0],[w,h-H],[w-W2,h-H],[w-W2-H,h],[0,h]];
+ ph.style.clipPath="path('"+rounded(pts,14)+"')"}
+const cs=document.querySelectorAll('.sp');cs.forEach(fit);
+if('ResizeObserver'in window){const ro=new ResizeObserver(en=>en.forEach(x=>fit(x.target)));cs.forEach(c=>ro.observe(c))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>cs.forEach(fit));
+})();
+</script>
